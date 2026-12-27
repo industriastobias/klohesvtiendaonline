@@ -855,19 +855,21 @@
                 isPreloading = true;
 
                 preload.onload = () => {
-                    // Primero se desvanece la imagen actual y luego entra la siguiente.
-                    img.classList.add('gallery-changing');
-
+                    // La foto nueva entra ENCIMA de la actual (sin dejar ver el fondo): antes la actual
+                    // se ponía transparente y todas las tarjetas parpadeaban a la vez.
+                    const top = document.createElement('img');
+                    top.className = 'product-image gallery-next';
+                    top.alt = ''; top.setAttribute('aria-hidden', 'true'); top.decoding = 'async';
+                    top.src = nextSrc;
+                    img.after(top);
+                    requestAnimationFrame(() => requestAnimationFrame(() => top.classList.add('in')));
                     setTimeout(() => {
                         currentIndex = nextIndex;
                         img.src = nextSrc;
                         img.removeAttribute('data-src');
-
-                        requestAnimationFrame(() => {
-                            img.classList.remove('gallery-changing');
-                        });
-                        isPreloading = false;
-                    }, 320);
+                        const quitar = () => { top.remove(); isPreloading = false; };
+                        if (img.decode) img.decode().then(quitar, quitar); else setTimeout(quitar, 60);
+                    }, 700);
                 };
 
                 preload.onerror = () => {
@@ -877,14 +879,22 @@
                 preload.src = nextSrc;
             };
 
+            // Cada tarjeta cambia a su propio ritmo para que no cambien todas al mismo tiempo.
+            const ritmo = 5000 + Math.round(Math.random() * 3000);
+            let arranque = null;
             const startGallery = () => {
-                if (!intervalId) intervalId = setInterval(() => {
-                    if (!card.isConnected) { stopGallery(); return; }
-                    if (!document.hidden) showNextImage();
-                }, 4500);
+                if (intervalId || arranque) return;
+                arranque = setTimeout(() => {
+                    arranque = null;
+                    intervalId = setInterval(() => {
+                        if (!card.isConnected) { stopGallery(); return; }
+                        if (!document.hidden) showNextImage();
+                    }, ritmo);
+                }, Math.round(Math.random() * ritmo));
             };
 
             const stopGallery = () => {
+                if (arranque) { clearTimeout(arranque); arranque = null; }
                 if (intervalId) {
                     clearInterval(intervalId);
                     intervalId = null;

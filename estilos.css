@@ -129,7 +129,8 @@ h1, h2, h3, h4, p { margin: 0; }
   transition: transform .8s var(--ease), opacity .32s ease;
 }
 .product-card:hover .product-image { transform: scale(1.05); }
-.product-image.gallery-changing { opacity: 0; }
+.product-image.gallery-next { position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity .65s ease, transform .8s var(--ease); pointer-events: none; }
+.product-image.gallery-next.in { opacity: 1; }
 .discount-tag {
   position: absolute; z-index: 3; top: 10px; left: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
   padding: 7px 10px 6px; border-radius: var(--r-sm); background: var(--ink); color: var(--gold-soft);

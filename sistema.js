@@ -178,12 +178,13 @@
       '#dmLugOv.abierta{background:rgba(30,22,25,.55)}' +
       '.dmLugS{width:100%;max-width:520px;max-height:86dvh;display:flex;flex-direction:column;background:var(--paper);border-radius:22px 22px 0 0;padding:10px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1);font-family:var(--font-ui);color:var(--ink)}' +
       '#dmLugOv.abierta .dmLugS{transform:none}' +
+      '#dmLugOv.quieta,#dmLugOv.quieta .dmLugS{transition:none!important}#dmLugOv.quieta .dmLugL{opacity:.4}.dmLugL{transition:opacity .15s ease}' +
       '.dmLugHd{width:40px;height:4px;border-radius:4px;background:var(--line);margin:2px auto 10px;flex:none}' +
       '.dmLugT{display:flex;align-items:center;justify-content:space-between;flex:none}.dmLugT span{font-family:var(--font-display);font-weight:600;font-size:27px;line-height:1.1}' +
       '.dmLugX{width:34px;height:34px;border-radius:50%;border:0;background:var(--wine-wash);color:var(--wine);font-weight:800;font-size:14px;cursor:pointer;flex:none}' +
       '.dmLugSub{font-size:12.5px;color:var(--muted);margin:2px 0 10px;flex:none}' +
       '.dmLugQ{flex:none;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;background:#fff;color:var(--ink);margin:0 0 4px;outline:0}.dmLugQ:focus{border-color:var(--wine)}' +
-      '.dmLugL{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}' +
+      '.dmLugL{position:relative;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}' +
       '.dmLugH{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:14px 4px 2px}' +
       '.dmLugR{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px;border:0;border-bottom:1px solid #EFE8DC;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}' +
       '.dmLugR:active{background:var(--wine-wash)}.dmLugR.on{color:var(--wine)}.dmLugR .ch{color:#c9bfb3;font-size:18px;font-weight:500}' +
@@ -279,9 +280,10 @@
     }
     fDep.addEventListener('click', function () { hojaLugar('dep'); });
     fMun.addEventListener('click', function () { hojaLugar(de.value ? 'mun' : 'dep'); });
-    function hojaLugar(tipo) {
+    function hojaLugar(tipo, seguir) {
       cssLugar();
-      var viejo = document.getElementById('dmLugOv'); if (viejo) viejo.remove();
+      /* seguir = pasar de Departamento a Municipio sin cerrar: el fondo oscuro se queda (antes se cerraba y abría y parpadeaba) */
+      var viejo = document.getElementById('dmLugOv'); if (viejo && !seguir) { viejo.remove(); viejo = null; } else if (viejo) viejo.id = '';
       var esDep = tipo === 'dep', dd = SV.filter(function (x) { return x[0] === de.value; })[0];
       var ov = document.createElement('div'); ov.id = 'dmLugOv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
       ov.setAttribute('aria-label', esDep ? 'Departamento' : 'Municipio');
@@ -296,8 +298,11 @@
         '<button type="button" class="dmLugX" aria-label="Cerrar">✕</button></div><div class="dmLugSub">' + (esDep ? '¿A dónde enviamos tu pedido?' : h(de.value)) + '</div>' +
         (esDep ? '' : '<input type="search" class="dmLugQ" placeholder="Buscar municipio…" aria-label="Buscar municipio" autocomplete="off">') +
         '<div class="dmLugL">' + lista + '<p class="dmLugNo" hidden>No encontramos ese municipio en ' + h(de.value) + '.</p></div></div>';
+      if (seguir) ov.className = 'abierta quieta';
       document.body.appendChild(ov);
-      requestAnimationFrame(function () { ov.classList.add('abierta'); });
+      if (viejo) viejo.remove();
+      if (seguir) requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.remove('quieta'); }); });
+      else { void ov.offsetHeight; ov.classList.add('abierta'); }
       function cerrar() { ov.classList.remove('abierta'); document.removeEventListener('keydown', tecla); setTimeout(function () { ov.remove(); }, 220); }
       function tecla(e) { if (e.key === 'Escape') cerrar(); }
       document.addEventListener('keydown', tecla);
@@ -308,7 +313,7 @@
         if (esDep) {
           var cambio = v !== de.value;
           de.value = v; de.dispatchEvent(new Event('change'));
-          if (cambio || !mu.value) { ov.remove(); document.removeEventListener('keydown', tecla); hojaLugar('mun'); } else cerrar();
+          if (cambio || !mu.value) { document.removeEventListener('keydown', tecla); hojaLugar('mun', true); } else cerrar();
         } else { mu.value = v; mu.dispatchEvent(new Event('change')); cerrar(); }
       });
       var q = ov.querySelector('.dmLugQ');
@@ -321,7 +326,9 @@
         });
         ov.querySelector('.dmLugNo').hidden = alguno;
       });
-      var sel = ov.querySelector('.dmLugR.on'); if (sel) sel.scrollIntoView({ block: 'center' });
+      /* deja visible lo elegido moviendo solo la lista (scrollIntoView movía también la página de atrás) */
+      var sel = ov.querySelector('.dmLugR.on'), lst = ov.querySelector('.dmLugL');
+      if (sel && lst) lst.scrollTop = Math.max(0, sel.offsetTop - lst.clientHeight / 2 + sel.offsetHeight / 2);
     }
     pintarLugar();
     new MutationObserver(function () { if (!applying) aplicarAlEnlace(); }).observe(b, { attributes: true, attributeFilter: ['href'] });

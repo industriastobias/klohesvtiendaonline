@@ -878,7 +878,10 @@
             };
 
             const startGallery = () => {
-                if (!intervalId) intervalId = setInterval(showNextImage, 4500);
+                if (!intervalId) intervalId = setInterval(() => {
+                    if (!card.isConnected) { stopGallery(); return; }
+                    if (!document.hidden) showNextImage();
+                }, 4500);
             };
 
             const stopGallery = () => {
@@ -890,7 +893,11 @@
 
             if ('IntersectionObserver' in window) {
                 const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => entry.isIntersecting ? startGallery() : stopGallery());
+                    entries.forEach(entry => {
+                        // tarjeta quitada de la página: se suelta para no acumular memoria
+                        if (!card.isConnected) { stopGallery(); observer.disconnect(); return; }
+                        entry.isIntersecting ? startGallery() : stopGallery();
+                    });
                 }, { rootMargin: '120px 0px', threshold: 0.01 });
                 observer.observe(card);
             } else {
@@ -1044,7 +1051,9 @@
             const img = card.querySelector('.product-image');
             if (img && imageObserver) imageObserver.observe(img);
 
-            initProductCardGallery(card, productImages);
+            // en la tarjeta se rotan las miniaturas (livianas); la foto grande solo al abrir el producto
+            const cardThumbs = Array.isArray(product.thumbs) && product.thumbs.length === productImages.length ? product.thumbs : productImages;
+            initProductCardGallery(card, cardThumbs);
             
             return card;
 ;

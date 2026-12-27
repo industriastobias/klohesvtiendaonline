@@ -82,7 +82,7 @@
     var cerrado = false, timer = setTimeout(function () { cerrado = true; done(); }, 4000), cache = leerCache();
     if (cache && Date.now() - cache.t < FRESCO && aplicarCatalogo(cache.p)) { clearTimeout(timer); done(); return; }
     rpc('tienda_catalogo').then(function (r) { return r.ok ? r.json() : null; }).then(function (lista) {
-      if (Array.isArray(lista)) { guardarCache(lista); if (!cerrado) aplicarCatalogo(lista); return; }
+      if (Array.isArray(lista)) { guardarCache(lista); if (!cerrado && aplicarCatalogo(lista)) firmaCat = JSON.stringify(lista); return; }
       if (cerrado) return;
       if (cache && aplicarCatalogo(cache.p)) return;
       return stockSolo();
@@ -94,12 +94,16 @@
   });
 
   /* Vuelve a pedir el catálogo (stock real) y repinta; también al volver a la pestaña/app */
-  var ultimoRef = Date.now();
+  var ultimoRef = Date.now(), firmaCat = null;
   function refrescarCatalogo() {
     ultimoRef = Date.now();
     rpc('tienda_catalogo').then(function (r) { return r.ok ? r.json() : null; }).then(function (lista) {
       if (!Array.isArray(lista)) return;
       guardarCache(lista);
+      /* si nada cambió, no se vuelve a dibujar el catálogo (repintarlo cada rato trababa la página) */
+      var firma = JSON.stringify(lista);
+      if (firma === firmaCat) return;
+      firmaCat = firma;
       if (aplicarCatalogo(lista) && typeof refreshDaymarPrices === 'function') refreshDaymarPrices();
     }).catch(function () {});
   }

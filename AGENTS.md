@@ -13,3 +13,4 @@ Resumen rápido:
 - `sistema.js` muestra el seguimiento de pedidos («Mi pedido») con los estados del sistema: incluye «Por pagar» (pago pendiente) y «Entregado · pago pendiente».
 - Después de cambiar JS o CSS, sube el número de versión (`?v=`) en los HTML y avisa al dueño que cierre y abra la página.
 - Prueba en celular (390 px) y computadora antes de subir. No inventes productos, reseñas ni datos.
+- **Rendimiento** (26 dic 2026): el catálogo se vuelve a pedir cada ~90 s, pero solo se repinta si algo cambió (`firmaCat` en sistema.js). Las tarjetas rotan sus **miniaturas** (no la foto grande) y sueltan su observador al quitarse. El service worker sirve las fotos del sistema (nombres únicos) desde la caché sin volver a descargarlas. Se quitó `navidad.js` (banner, pie y destellos de temporada); no volver a poner animaciones que dibujen sobre toda la pantalla.

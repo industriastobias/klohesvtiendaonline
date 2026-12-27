@@ -174,23 +174,23 @@
       '.dmLugF span{min-width:0}.dmLugF small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}' +
       '.dmLugF b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dmLugF.vacio b{color:var(--muted);font-weight:500}' +
       '.dmLugF i{font-style:normal;color:var(--wine);font-size:17px;line-height:1;margin-top:-6px}.dmLugF:focus-visible{outline:2px solid var(--wine);outline-offset:1px}' +
-      '#dmLugOv{position:fixed;inset:0;z-index:100002;background:rgba(30,22,25,0);display:flex;align-items:flex-end;justify-content:center;transition:background .2s ease}' +
-      '#dmLugOv.abierta{background:rgba(30,22,25,.55)}' +
-      '.dmLugS{width:100%;max-width:520px;max-height:86dvh;display:flex;flex-direction:column;background:var(--paper);border-radius:22px 22px 0 0;padding:10px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1);font-family:var(--font-ui);color:var(--ink)}' +
+      '#dmLugOv{position:fixed;inset:0;z-index:100002;background:transparent;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none;transition:visibility 0s linear .24s}' +
+      '#dmLugOv.abierta{visibility:visible;pointer-events:auto;transition-delay:0s}' +
+      '.dmLugS{width:100%;max-width:520px;height:86vh;height:86dvh;box-sizing:border-box;will-change:transform;display:flex;flex-direction:column;background:var(--paper);border-radius:22px 22px 0 0;padding:10px 18px calc(14px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;box-shadow:0 -6px 28px rgba(30,22,25,.22);transform:translateY(calc(100% + 40px));transition:transform .24s cubic-bezier(.2,.8,.2,1);font-family:var(--font-ui);color:var(--ink)}' +
       '#dmLugOv.abierta .dmLugS{transform:none}' +
-      '#dmLugOv.quieta,#dmLugOv.quieta .dmLugS{transition:none!important}#dmLugOv,#dmLugOv *,.dmLugF{-webkit-tap-highlight-color:transparent}' +
+      '#dmLugOv,#dmLugOv *,.dmLugF{-webkit-tap-highlight-color:transparent}' +
       '.dmLugHd{width:40px;height:4px;border-radius:4px;background:var(--line);margin:2px auto 10px;flex:none}' +
       '.dmLugT{display:flex;align-items:center;justify-content:space-between;flex:none}.dmLugT span{font-family:var(--font-display);font-weight:600;font-size:27px;line-height:1.1}' +
       '.dmLugX{width:34px;height:34px;border-radius:50%;border:0;background:var(--wine-wash);color:var(--wine);font-weight:800;font-size:14px;cursor:pointer;flex:none}' +
       '.dmLugSub{font-size:12.5px;color:var(--muted);margin:2px 0 10px;flex:none}' +
       '.dmLugQ{flex:none;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;background:#fff;color:var(--ink);margin:0 0 4px;outline:0}.dmLugQ:focus{border-color:var(--wine)}' +
-      '.dmLugL{position:relative;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}' +
+      '.dmLugL{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}' +
       '.dmLugH{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:14px 4px 2px}' +
       '.dmLugR{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px;border:0;border-bottom:1px solid #EFE8DC;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}' +
       '.dmLugR:active{background:var(--wine-wash)}.dmLugR.on{color:var(--wine)}.dmLugR .ch{color:#c9bfb3;font-size:18px;font-weight:500}' +
       '.dmLugR .ck{width:22px;height:22px;flex:none;border-radius:50%;background:var(--wine);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}' +
       '.dmLugNo{font-size:13px;color:var(--muted);padding:18px 4px}' +
-      '@media (min-width:700px){#dmLugOv{align-items:center}.dmLugS{border-radius:22px;max-height:80vh;transform:translateY(24px);opacity:0;transition:transform .22s ease,opacity .22s ease}#dmLugOv.abierta .dmLugS{opacity:1}.dmLugHd{display:none}.dmLugR:hover{background:var(--wine-wash)}}';
+      '@media (min-width:700px){#dmLugOv{align-items:center}.dmLugS{border-radius:22px;border-bottom:1px solid var(--line);height:min(80vh,680px);box-shadow:0 12px 50px rgba(30,22,25,.35);transform:translateY(24px);opacity:0;transition:transform .22s ease,opacity .22s ease}#dmLugOv.abierta .dmLugS{opacity:1}.dmLugHd{display:none}.dmLugR:hover{background:var(--wine-wash)}}';
     document.head.appendChild(st);
   }
   function svMunicipio(dep, dis) {
@@ -280,12 +280,25 @@
     }
     fDep.addEventListener('click', function () { hojaLugar('dep'); });
     fMun.addEventListener('click', function () { hojaLugar(de.value ? 'mun' : 'dep'); });
-    function hojaLugar(tipo, seguir) {
-      cssLugar();
-      /* seguir = pasar de Departamento a Municipio sin cerrar: el fondo oscuro se queda (antes se cerraba y abría y parpadeaba) */
-      var viejo = document.getElementById('dmLugOv'); if (viejo && !seguir) { viejo.remove(); viejo = null; } else if (viejo) viejo.id = '';
-      var esDep = tipo === 'dep', dd = SV.filter(function (x) { return x[0] === de.value; })[0];
-      var ov = document.createElement('div'); ov.id = 'dmLugOv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    /* Una sola hoja, creada una vez y reutilizada: abrir, cerrar o pasar de Departamento a Municipio solo mueve la hoja o cambia su
+       contenido. No oscurece la pantalla y siempre mide lo mismo (oscurecer/aclarar todo y crear otra ventana se veía como un parpadeo). */
+    var ov = document.createElement('div'), esDep = true; ov.id = 'dmLugOv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div class="dmLugS"></div>';
+    document.body.appendChild(ov);
+    function cerrar() { ov.classList.remove('abierta'); window.removeEventListener('keydown', tecla, true); }
+    function tecla(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cerrar(); } } /* en window y en captura: así Escape cierra la hoja y no el carrito */
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.closest('.dmLugX')) return cerrar();
+      var r = e.target.closest('.dmLugR'); if (!r) return;
+      var v = r.getAttribute('data-v');
+      if (esDep) {
+        var cambio = v !== de.value;
+        de.value = v; if (cambio) de.dispatchEvent(new Event('change'));
+        if (cambio || !mu.value) hojaLugar('mun'); else cerrar();
+      } else { mu.value = v; mu.dispatchEvent(new Event('change')); cerrar(); }
+    });
+    function hojaLugar(tipo) {
+      esDep = tipo === 'dep'; var dd = SV.filter(function (x) { return x[0] === de.value; })[0];
       ov.setAttribute('aria-label', esDep ? 'Departamento' : 'Municipio');
       var lista = esDep
         ? SV.map(function (x) { var on = x[0] === de.value; return '<button type="button" class="dmLugR' + (on ? ' on' : '') + '" data-v="' + h(x[0]) + '">' + h(x[0]) + (on ? '<span class="ck">✓</span>' : '<span class="ch">›</span>') + '</button>'; }).join('')
@@ -294,28 +307,12 @@
               var on = x === mu.value; return '<button type="button" class="dmLugR' + (on ? ' on' : '') + '" data-v="' + h(x) + '">' + h(x) + (on ? '<span class="ck">✓</span>' : '') + '</button>';
             }).join('') + '</div>';
           }).join('');
-      ov.innerHTML = '<div class="dmLugS"><div class="dmLugHd"></div><div class="dmLugT"><span>' + (esDep ? 'Departamento' : 'Municipio') + '</span>' +
+      ov.firstChild.innerHTML = '<div class="dmLugHd"></div><div class="dmLugT"><span>' + (esDep ? 'Departamento' : 'Municipio') + '</span>' +
         '<button type="button" class="dmLugX" aria-label="Cerrar">✕</button></div><div class="dmLugSub">' + (esDep ? '¿A dónde enviamos tu pedido?' : h(de.value)) + '</div>' +
         (esDep ? '' : '<input type="search" class="dmLugQ" placeholder="Buscar municipio…" aria-label="Buscar municipio" autocomplete="off">') +
-        '<div class="dmLugL">' + lista + '<p class="dmLugNo" hidden>No encontramos ese municipio en ' + h(de.value) + '.</p></div></div>';
-      if (seguir) ov.className = 'abierta quieta';
-      document.body.appendChild(ov);
-      if (viejo) viejo.remove();
-      if (seguir) requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.remove('quieta'); }); });
-      else { void ov.offsetHeight; ov.classList.add('abierta'); }
-      function cerrar() { ov.classList.remove('abierta'); document.removeEventListener('keydown', tecla); setTimeout(function () { ov.remove(); }, 220); }
-      function tecla(e) { if (e.key === 'Escape') cerrar(); }
-      document.addEventListener('keydown', tecla);
-      ov.addEventListener('click', function (e) {
-        if (e.target === ov || e.target.closest('.dmLugX')) return cerrar();
-        var r = e.target.closest('.dmLugR'); if (!r) return;
-        var v = r.getAttribute('data-v');
-        if (esDep) {
-          var cambio = v !== de.value;
-          de.value = v; de.dispatchEvent(new Event('change'));
-          if (cambio || !mu.value) { document.removeEventListener('keydown', tecla); hojaLugar('mun', true); } else cerrar();
-        } else { mu.value = v; mu.dispatchEvent(new Event('change')); cerrar(); }
-      });
+        '<div class="dmLugL">' + lista + '<p class="dmLugNo" hidden>No encontramos ese municipio en ' + h(de.value) + '.</p></div>';
+      ov.classList.add('abierta');
+      window.addEventListener('keydown', tecla, true);
       var q = ov.querySelector('.dmLugQ');
       if (q) q.addEventListener('input', function () {
         var t = sinTilde(q.value), alguno = false;

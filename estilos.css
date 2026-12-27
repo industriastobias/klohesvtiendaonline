@@ -71,6 +71,8 @@ img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* Android pintaba un recuadro gris al tocar cualquier cosa que responde al toque (ventanas, tarjetas, fondos): se veía como un parpadeo de toda la pantalla */
+html { -webkit-tap-highlight-color: transparent; }
 button:disabled { cursor: not-allowed; }
 h1, h2, h3, h4, p { margin: 0; }
 [hidden] { display: none !important; }

@@ -288,7 +288,7 @@
                 box.querySelectorAll('button[data-v]').forEach(b => { b.classList.toggle('on', Number(b.dataset.v) === k); b.setAttribute('aria-pressed', Number(b.dataset.v) === k ? 'true' : 'false'); });
                 box.querySelector('.dm-var-l').innerHTML = 'Color: <b>' + escapeHtmlDm(v.nombre) + '</b>';
                 const img = document.getElementById('previewImage');
-                if (img && v.foto) { img.src = v.foto; img.alt = live.name; }
+                if (img && v.foto) { setPreviewImage(img, v.foto); img.alt = live.name; }
                 const st = document.getElementById('previewStock');
                 if (st) {
                     if (isPreventa(product)) { st.textContent = pvTexto(live); }
@@ -929,6 +929,29 @@
 ;
         let currentPreviewImageIndex = 0;
 
+        // Cambia la foto de la ventana del producto sin oscurecerla ni dejar ver la anterior:
+        // primero la miniatura (ya cargada) y la grande cuando esté lista. El indicador solo sale si tarda.
+        let previewImgToken = 0;
+        function setPreviewImage(img, big, thumb) {
+            const token = ++previewImgToken;
+            const container = document.querySelector('.preview-image-container');
+            const done = () => {
+                if (token !== previewImgToken) return;
+                clearTimeout(spin);
+                img.classList.remove('is-loading');
+                if (container) container.classList.remove('is-loading');
+            };
+            img.onload = null; img.onerror = null;
+            img.classList.remove('is-loading');
+            if (container) container.classList.remove('is-loading');
+            const spin = setTimeout(() => { if (token === previewImgToken && container) container.classList.add('is-loading'); }, 350);
+            if (thumb && thumb !== big) img.src = thumb;
+            const pre = new Image();
+            pre.onload = () => { if (token !== previewImgToken) return; img.src = big; done(); };
+            pre.onerror = () => { if (token !== previewImgToken) return; if (!thumb || thumb === big) img.src = big; done(); };
+            pre.src = big;
+        }
+
         function renderPreviewGallery(product) {
             currentPreviewImages = getProductImages(product);
             currentPreviewImageIndex = 0;
@@ -963,17 +986,7 @@
             const img = document.getElementById('previewImage');
             const previewContainer = document.querySelector('.preview-image-container');
             if (img) {
-                img.classList.add('is-loading');
-                if (previewContainer) previewContainer.classList.add('is-loading');
-                img.onload = () => {
-                    img.classList.remove('is-loading');
-                    if (previewContainer) previewContainer.classList.remove('is-loading');
-                };
-                img.onerror = () => {
-                    img.classList.remove('is-loading');
-                    if (previewContainer) previewContainer.classList.remove('is-loading');
-                };
-                img.src = nextImage;
+                setPreviewImage(img, nextImage, (() => { const p = products[currentPreviewIndex]; const t = p && Array.isArray(p.thumbs) && p.thumbs.length === currentPreviewImages.length ? p.thumbs[currentPreviewImageIndex] : null; return t || nextImage; })());
             }
 
             const lightboxImg = document.getElementById('imageLightboxImg');
@@ -1575,17 +1588,7 @@
             const previewContainer = document.querySelector('.preview-image-container');
             renderPreviewGallery(product);
             if (img) {
-                img.classList.add('is-loading');
-                if (previewContainer) previewContainer.classList.add('is-loading');
-                img.onload = () => {
-                    img.classList.remove('is-loading');
-                    if (previewContainer) previewContainer.classList.remove('is-loading');
-                };
-                img.onerror = () => {
-                    img.classList.remove('is-loading');
-                    if (previewContainer) previewContainer.classList.remove('is-loading');
-                };
-                img.src = getPrimaryProductImage(product);
+                setPreviewImage(img, getPrimaryProductImage(product), getCardProductImage(product));
                 img.alt = product.name;
                 img.classList.toggle('fine-jewelry-preview', isFineJewelryProduct(product));
             }

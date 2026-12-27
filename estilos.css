@@ -316,7 +316,7 @@ h1, h2, h3, h4, p { margin: 0; }
 @keyframes dm-sheet { from { transform: translateY(100%); } to { transform: none; } }
 @media (max-width: 1180px) { .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
-  .preview-modal { padding: 0; align-items: flex-end; }
+  .preview-modal { padding: 0; align-items: flex-end; background: rgba(30, 22, 25, .66); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .preview-content { grid-template-columns: 1fr; width: 100%; max-height: 94dvh; overflow-y: auto; border-radius: 22px 22px 0 0; overscroll-behavior: contain; }
   .preview-modal.active .preview-content { animation: dm-sheet .4s var(--ease); }
   .preview-modal.is-closing .preview-content { animation: dm-sheet .27s var(--ease) reverse forwards; }

@@ -373,6 +373,7 @@
 
             if (AppState.currentSort === 'default' && !AppState.searchApprox) { const r = newFirst(regularProducts); regularProducts.splice(0, regularProducts.length, ...r); }
             AppState.filteredProducts = [...regularProducts, ...zeroPriceProducts, ...soldOutProducts];
+            if (AppState.currentSort === 'default' && AppState.currentFilter === 'todos') AppState.filteredProducts = fineLast(AppState.filteredProducts);
         }
 
         const categoryMap = {
@@ -407,16 +408,22 @@
             return mixed;
         }
 
+        /* Joyería fina al final de «Todos», justo antes de los agotados (pedido del dueño, 28 dic 2026) */
+        function fineLast(list) {
+            const hay = p => Number(p?.stock) > 0;
+            return [...list.filter(p => hay(p) && !isFineJewelryProduct(p)), ...list.filter(p => hay(p) && isFineJewelryProduct(p)), ...list.filter(p => !hay(p))];
+        }
+
         function prepareAllProducts(productList) {
             const inStock = productList.filter(product => Number(product?.stock) > 0);
             const pricedProducts = inStock.filter(product => getOriginalPrice(product) > 0);
             const zeroPriceProducts = inStock.filter(product => getOriginalPrice(product) <= 0);
             const nuevos = mixProductsByCategory(pricedProducts.filter(isNewProduct).sort((a, b) => b.alta - a.alta));
-            return [
+            return fineLast([
                 ...nuevos,
                 ...mixProductsByCategory(pricedProducts.filter(p => !isNewProduct(p))),
                 ...mixProductsByCategory(zeroPriceProducts)
-            ];
+            ]);
         }
 
         function placeSoldOutAndZeroPriceLast(productList) {
@@ -647,7 +654,7 @@
 
             // Al buscar, también salen los agotados (con su etiqueta), para que quien busque por código sepa que existe.
             let matchingProducts = AppState.currentFilter === 'todos'
-                ? (normalizedSearch ? placeSoldOutAndZeroPriceLast(products) : prepareAllProducts(products))
+                ? (normalizedSearch ? fineLast(placeSoldOutAndZeroPriceLast(products)) : prepareAllProducts(products))
                 : getCategoryProducts(products, AppState.currentFilter);
 
             if (normalizedSearch) {

@@ -165,6 +165,33 @@
   /* 14 departamentos → 44 municipios → 262 distritos (Ley Especial para la Reestructuración Municipal, vigente desde el 1 de mayo de 2024).
      El cliente elige por el nombre de siempre (el distrito, p. ej. «Soyapango»), agrupado bajo su municipio nuevo («San Salvador Este»). */
   var SV = [["Ahuachapán",[["Ahuachapán Centro",["Ahuachapán","Apaneca","Concepción de Ataco","Tacuba"]],["Ahuachapán Norte",["Atiquizaya","El Refugio","San Lorenzo","Turín"]],["Ahuachapán Sur",["Guaymango","Jujutla","San Francisco Menéndez","San Pedro Puxtla"]]]],["Cabañas",[["Cabañas Este",["Dolores","Guacotecti","San Isidro","Sensuntepeque","Victoria"]],["Cabañas Oeste",["Cinquera","Ilobasco","Jutiapa","Tejutepeque"]]]],["Chalatenango",[["Chalatenango Centro",["Agua Caliente","Dulce Nombre de María","El Paraíso","La Reina","Nueva Concepción","San Fernando","San Francisco Morazán","San Rafael","Santa Rita","Tejutla"]],["Chalatenango Norte",["Citalá","La Palma","San Ignacio"]],["Chalatenango Sur",["Arcatao","Azacualpa","Chalatenango","Comalapa","Concepción Quezaltepeque","El Carrizal","La Laguna","Las Vueltas","Nombre de Jesús","Nueva Trinidad","Ojos de Agua","Potonico","San Antonio Los Ranchos","San Antonio de la Cruz","San Francisco Lempa","San Isidro Labrador","San José Cancasque","San José Las Flores","San Luis del Carmen","San Miguel de Mercedes"]]]],["Cuscatlán",[["Cuscatlán Norte",["Oratorio de Concepción","San Bartolomé Perulapía","San José Guayabal","San Pedro Perulapán","Suchitoto"]],["Cuscatlán Sur",["Candelaria","Cojutepeque","El Carmen","El Rosario","Monte San Juan","San Cristóbal","San Rafael Cedros","San Ramón","Santa Cruz Analquito","Santa Cruz Michapa","Tenancingo"]]]],["La Libertad",[["La Libertad Centro",["Ciudad Arce","San Juan Opico"]],["La Libertad Costa",["Chiltiupán","Jicalapa","La Libertad","Tamanique","Teotepeque"]],["La Libertad Este",["Antiguo Cuscatlán","Huizúcar","Nuevo Cuscatlán","San José Villanueva","Zaragoza"]],["La Libertad Norte",["Quezaltepeque","San Matías","San Pablo Tacachico"]],["La Libertad Oeste",["Colón","Jayaque","Sacacoyo","Talnique","Tepecoyo"]],["La Libertad Sur",["Comasagua","Santa Tecla"]]]],["La Paz",[["La Paz Centro",["El Rosario","Jerusalén","Mercedes La Ceiba","Paraíso de Osorio","San Antonio Masahuat","San Emigdio","San Juan Tepezontes","San Luis La Herradura","San Miguel Tepezontes","San Pedro Nonualco","Santa María Ostuma","Santiago Nonualco"]],["La Paz Este",["San Juan Nonualco","San Rafael Obrajuelo","Zacatecoluca"]],["La Paz Oeste",["Cuyultitán","Olocuilta","San Francisco Chinameca","San Juan Talpa","San Luis Talpa","San Pedro Masahuat","Tapalhuaca"]]]],["La Unión",[["La Unión Norte",["Anamorós","Bolivar","Concepción de Oriente","El Sauce","Lislique","Nueva Esparta","Pasaquina","Polorós","San José La Fuente","Santa Rosa de Lima"]],["La Unión Sur",["Conchagua","El Carmen","Intipucá","La Unión","Meanguera del Golfo","San Alejo","Yayantique","Yucuaiquín"]]]],["Morazán",[["Morazán Norte",["Arambala","Cacaopera","Corinto","El Rosario","Joateca","Jocoaitique","Meanguera","Perquín","San Fernando","San Isidro","Torola"]],["Morazán Sur",["Chilanga","Delicias de Concepción","El Divisadero","Gualococti","Guatajiagua","Jocoro","Lolotiquillo","Osicala","San Carlos","San Francisco Gotera","San Simón","Sensembra","Sociedad","Yamabal","Yoloaiquín"]]]],["San Miguel",[["San Miguel Centro",["Chirilagua","Comacarán","Moncagua","Quelepa","San Miguel","Uluazapa"]],["San Miguel Norte",["Carolina","Chapeltique","Ciudad Barrios","Nuevo Edén de San Juan","San Antonio del Mosco","San Gerardo","San Luis de la Reina","Sesori"]],["San Miguel Oeste",["Chinameca","El Tránsito","Lolotique","Nueva Guadalupe","San Jorge","San Rafael Oriente"]]]],["San Salvador",[["San Salvador Centro",["Ayutuxtepeque","Ciudad Delgado","Cuscatancingo","Mejicanos","San Salvador"]],["San Salvador Este",["Ilopango","San Martín","Soyapango","Tonacatepeque"]],["San Salvador Norte",["Aguilares","El Paisnal","Guazapa"]],["San Salvador Oeste",["Apopa","Nejapa"]],["San Salvador Sur",["Panchimalco","Rosario de Mora","San Marcos","Santiago Texacuangos","Santo Tomás"]]]],["San Vicente",[["San Vicente Norte",["Apastepeque","San Esteban Catarina","San Ildefonso","San Lorenzo","San Sebastián","Santa Clara","Santo Domingo"]],["San Vicente Sur",["Guadalupe","San Cayetano Istepeque","San Vicente","Tecoluca","Tepetitán","Verapaz"]]]],["Santa Ana",[["Santa Ana Centro",["Santa Ana"]],["Santa Ana Este",["Coatepeque","El Congo"]],["Santa Ana Norte",["Masahuat","Metapán","Santa Rosa Guachipilín","Texistepeque"]],["Santa Ana Oeste",["Candelaria de la Frontera","Chalchuapa","El Porvenir","San Antonio Pajonal","San Sebastián Salitrillo","Santiago de la Frontera"]]]],["Sonsonate",[["Sonsonate Centro",["Nahulingo","San Antonio del Monte","Santo Domingo de Guzmán","Sonsonate","Sonzacate"]],["Sonsonate Este",["Armenia","Caluco","Cuisnahuat","Izalco","San Julián","Santa Isabel Ishuatán"]],["Sonsonate Norte",["Juayúa","Nahuizalco","Salcoatitán","Santa Catarina Masahuat"]],["Sonsonate Oeste",["Acajutla"]]]],["Usulután",[["Usulután Este",["California","Concepción Batres","Ereguayquín","Jucuarán","Ozatlán","San Dionisio","Santa Elena","Santa María","Tecapán","Usulután"]],["Usulután Norte",["Alegría","Berlín","El Triunfo","Estanzuelas","Jucuapa","Mercedes Umaña","Nueva Granada","San Buenaventura","Santiago de María"]],["Usulután Oeste",["Jiquilisco","Puerto El Triunfo","San Agustín","San Francisco Javier"]]]]];
+  function sinTilde(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+  function cssLugar() {
+    if (document.getElementById('dmLugCss')) return;
+    var st = document.createElement('style'); st.id = 'dmLugCss';
+    st.textContent =
+      '.dmLugF{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}' +
+      '.dmLugF span{min-width:0}.dmLugF small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}' +
+      '.dmLugF b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dmLugF.vacio b{color:var(--muted);font-weight:500}' +
+      '.dmLugF i{font-style:normal;color:var(--wine);font-size:17px;line-height:1;margin-top:-6px}.dmLugF:focus-visible{outline:2px solid var(--wine);outline-offset:1px}' +
+      '#dmLugOv{position:fixed;inset:0;z-index:100002;background:rgba(30,22,25,0);display:flex;align-items:flex-end;justify-content:center;transition:background .2s ease}' +
+      '#dmLugOv.abierta{background:rgba(30,22,25,.55)}' +
+      '.dmLugS{width:100%;max-width:520px;max-height:86dvh;display:flex;flex-direction:column;background:var(--paper);border-radius:22px 22px 0 0;padding:10px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1);font-family:var(--font-ui);color:var(--ink)}' +
+      '#dmLugOv.abierta .dmLugS{transform:none}' +
+      '.dmLugHd{width:40px;height:4px;border-radius:4px;background:var(--line);margin:2px auto 10px;flex:none}' +
+      '.dmLugT{display:flex;align-items:center;justify-content:space-between;flex:none}.dmLugT span{font-family:var(--font-display);font-weight:600;font-size:27px;line-height:1.1}' +
+      '.dmLugX{width:34px;height:34px;border-radius:50%;border:0;background:var(--wine-wash);color:var(--wine);font-weight:800;font-size:14px;cursor:pointer;flex:none}' +
+      '.dmLugSub{font-size:12.5px;color:var(--muted);margin:2px 0 10px;flex:none}' +
+      '.dmLugQ{flex:none;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;background:#fff;color:var(--ink);margin:0 0 4px;outline:0}.dmLugQ:focus{border-color:var(--wine)}' +
+      '.dmLugL{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}' +
+      '.dmLugH{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:14px 4px 2px}' +
+      '.dmLugR{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px;border:0;border-bottom:1px solid #EFE8DC;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}' +
+      '.dmLugR:active{background:var(--wine-wash)}.dmLugR.on{color:var(--wine)}.dmLugR .ch{color:#c9bfb3;font-size:18px;font-weight:500}' +
+      '.dmLugR .ck{width:22px;height:22px;flex:none;border-radius:50%;background:var(--wine);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}' +
+      '.dmLugNo{font-size:13px;color:var(--muted);padding:18px 4px}' +
+      '@media (min-width:700px){#dmLugOv{align-items:center}.dmLugS{border-radius:22px;max-height:80vh;transform:translateY(24px);opacity:0;transition:transform .22s ease,opacity .22s ease}#dmLugOv.abierta .dmLugS{opacity:1}.dmLugHd{display:none}.dmLugR:hover{background:var(--wine-wash)}}';
+    document.head.appendChild(st);
+  }
   function svMunicipio(dep, dis) {
     var dd = SV.filter(function (x) { return x[0] === dep; })[0]; if (!dd) return '';
     for (var i = 0; i < dd[1].length; i++) if (dd[1][i][1].indexOf(dis) >= 0) return dd[1][i][0];
@@ -212,10 +239,12 @@
       '<p style="margin:8px 0 6px;font-size:11.5px;color:var(--muted)">Así no tenemos que pedírtelos por WhatsApp. Se guardan solo en tu navegador.</p>' +
       CAMPOS.map(function (c) {
         var sel = c[0] !== 'direccion' ? '' :
-          '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px">' +
-          '<select id="dmEnt_departamento" aria-label="Departamento" style="' + EST + '"><option value="">Departamento</option>' +
+          /* los select quedan ocultos (guardan el valor); el cliente usa las casillas que abren la hoja (opción A del dueño) */
+          '<select id="dmEnt_departamento" hidden aria-hidden="true" tabindex="-1"><option value="">Departamento</option>' +
           SV.map(function (x) { return '<option>' + h(x[0]) + '</option>'; }).join('') + '</select>' +
-          '<select id="dmEnt_municipio" aria-label="Municipio" style="' + EST + '" disabled><option value="">Municipio</option></select></div>';
+          '<select id="dmEnt_municipio" hidden aria-hidden="true" tabindex="-1" disabled><option value="">Municipio</option></select>' +
+          '<button type="button" class="dmLugF" id="dmLugDep"><span><small>Departamento</small><b></b></span><i aria-hidden="true">⌄</i></button>' +
+          '<button type="button" class="dmLugF" id="dmLugMun"><span><small>Municipio</small><b></b></span><i aria-hidden="true">⌄</i></button>';
         return sel + '<input id="dmEnt_' + c[0] + '" type="' + c[2] + '" autocomplete="' + c[3] + '" placeholder="' + c[1] + '" maxlength="' + (c[0] === 'direccion' ? 300 : 120) + '" style="' + EST + '">';
       }).join('');
     var desc = document.getElementById('cartShippingDescription');
@@ -236,8 +265,65 @@
       mu.disabled = !dd;
     }
     if (o.departamento && SV.some(function (x) { return x[0] === o.departamento; })) { de.value = o.departamento; llenarMunicipios(o.departamento, o.municipio); }
-    de.addEventListener('change', function () { llenarMunicipios(de.value, ''); var d = datos(); guardar(d); aplicarAlEnlace(); });
-    mu.addEventListener('change', function () { var d = datos(); guardar(d); aplicarAlEnlace(); });
+    de.addEventListener('change', function () { llenarMunicipios(de.value, ''); var d = datos(); guardar(d); aplicarAlEnlace(); pintarLugar(); });
+    mu.addEventListener('change', function () { var d = datos(); guardar(d); aplicarAlEnlace(); pintarLugar(); });
+    /* casillas «Departamento» / «Municipio» y la hoja que sube desde abajo */
+    cssLugar();
+    var fDep = document.getElementById('dmLugDep'), fMun = document.getElementById('dmLugMun');
+    function pintarLugar() {
+      fDep.querySelector('b').textContent = de.value || 'Elige tu departamento';
+      fDep.classList.toggle('vacio', !de.value);
+      var z = de.value && mu.value ? svMunicipio(de.value, mu.value) : '';
+      fMun.querySelector('b').textContent = mu.value ? mu.value + (z && z !== mu.value ? ' · ' + z : '') : (de.value ? 'Elige tu municipio' : 'Primero elige el departamento');
+      fMun.classList.toggle('vacio', !mu.value);
+    }
+    fDep.addEventListener('click', function () { hojaLugar('dep'); });
+    fMun.addEventListener('click', function () { hojaLugar(de.value ? 'mun' : 'dep'); });
+    function hojaLugar(tipo) {
+      cssLugar();
+      var viejo = document.getElementById('dmLugOv'); if (viejo) viejo.remove();
+      var esDep = tipo === 'dep', dd = SV.filter(function (x) { return x[0] === de.value; })[0];
+      var ov = document.createElement('div'); ov.id = 'dmLugOv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+      ov.setAttribute('aria-label', esDep ? 'Departamento' : 'Municipio');
+      var lista = esDep
+        ? SV.map(function (x) { var on = x[0] === de.value; return '<button type="button" class="dmLugR' + (on ? ' on' : '') + '" data-v="' + h(x[0]) + '">' + h(x[0]) + (on ? '<span class="ck">✓</span>' : '<span class="ch">›</span>') + '</button>'; }).join('')
+        : dd[1].map(function (m) {
+            return '<div class="dmLugG"><div class="dmLugH">' + h(m[0]) + '</div>' + m[1].slice().sort(function (a, b) { return a.localeCompare(b, 'es'); }).map(function (x) {
+              var on = x === mu.value; return '<button type="button" class="dmLugR' + (on ? ' on' : '') + '" data-v="' + h(x) + '">' + h(x) + (on ? '<span class="ck">✓</span>' : '') + '</button>';
+            }).join('') + '</div>';
+          }).join('');
+      ov.innerHTML = '<div class="dmLugS"><div class="dmLugHd"></div><div class="dmLugT"><span>' + (esDep ? 'Departamento' : 'Municipio') + '</span>' +
+        '<button type="button" class="dmLugX" aria-label="Cerrar">✕</button></div><div class="dmLugSub">' + (esDep ? '¿A dónde enviamos tu pedido?' : h(de.value)) + '</div>' +
+        (esDep ? '' : '<input type="search" class="dmLugQ" placeholder="Buscar municipio…" aria-label="Buscar municipio" autocomplete="off">') +
+        '<div class="dmLugL">' + lista + '<p class="dmLugNo" hidden>No encontramos ese municipio en ' + h(de.value) + '.</p></div></div>';
+      document.body.appendChild(ov);
+      requestAnimationFrame(function () { ov.classList.add('abierta'); });
+      function cerrar() { ov.classList.remove('abierta'); document.removeEventListener('keydown', tecla); setTimeout(function () { ov.remove(); }, 220); }
+      function tecla(e) { if (e.key === 'Escape') cerrar(); }
+      document.addEventListener('keydown', tecla);
+      ov.addEventListener('click', function (e) {
+        if (e.target === ov || e.target.closest('.dmLugX')) return cerrar();
+        var r = e.target.closest('.dmLugR'); if (!r) return;
+        var v = r.getAttribute('data-v');
+        if (esDep) {
+          var cambio = v !== de.value;
+          de.value = v; de.dispatchEvent(new Event('change'));
+          if (cambio || !mu.value) { ov.remove(); document.removeEventListener('keydown', tecla); hojaLugar('mun'); } else cerrar();
+        } else { mu.value = v; mu.dispatchEvent(new Event('change')); cerrar(); }
+      });
+      var q = ov.querySelector('.dmLugQ');
+      if (q) q.addEventListener('input', function () {
+        var t = sinTilde(q.value), alguno = false;
+        ov.querySelectorAll('.dmLugG').forEach(function (g) {
+          var vis = 0;
+          g.querySelectorAll('.dmLugR').forEach(function (r) { var ok = !t || sinTilde(r.getAttribute('data-v')).indexOf(t) >= 0 || sinTilde(g.firstChild.textContent).indexOf(t) >= 0; r.hidden = !ok; if (ok) vis++; });
+          g.hidden = !vis; if (vis) alguno = true;
+        });
+        ov.querySelector('.dmLugNo').hidden = alguno;
+      });
+      var sel = ov.querySelector('.dmLugR.on'); if (sel) sel.scrollIntoView({ block: 'center' });
+    }
+    pintarLugar();
     new MutationObserver(function () { if (!applying) aplicarAlEnlace(); }).observe(b, { attributes: true, attributeFilter: ['href'] });
     aplicarAlEnlace();
   }

@@ -1095,9 +1095,9 @@
                 if (event.target.closest('button, a, input, select, textarea')) return;
                 const offerTag = card.querySelector('.dm-offer-tag');
                 if (!offerTag) return;
+                // sin forzar al teléfono a recalcular toda la página en el toque (antes: void offsetWidth)
                 offerTag.classList.remove('is-clicking');
-                void offerTag.offsetWidth;
-                offerTag.classList.add('is-clicking');
+                requestAnimationFrame(() => requestAnimationFrame(() => offerTag.classList.add('is-clicking')));
                 window.setTimeout(() => offerTag.classList.remove('is-clicking'), 760);
             });
             imageAction.setAttribute('aria-label', `Ver descripción de ${product.name}`);
@@ -1319,6 +1319,11 @@
             const cartBarcodes = new Set(AppState.cart.map(item => String(item.barcode)));
             document.querySelectorAll('.cart-corner-btn[data-barcode], .preview-add-btn[data-barcode]').forEach(button => {
                 const added = cartBarcodes.has(String(button.dataset.barcode));
+                // Solo se toca el botón si cambió: antes se reescribían los de todos los productos al abrir uno y el teléfono redibujaba toda la página.
+                const want = added ? '1' : '0';
+                if (button.dataset.est === undefined) button.dataset.est = button.classList.contains('added') ? '1' : '0';
+                if (button.dataset.est === want && !button.disabled) return;
+                button.dataset.est = want;
                 button.classList.toggle('added', added);
                 button.disabled = false;
                 if (button.classList.contains('cart-corner-btn')) {
@@ -1335,6 +1340,7 @@
         }
         function showAddedButtonState(button) {
             if (!button) return;
+            button.dataset.est = '1';
             button.classList.add('added');
             button.disabled = false;
             if (button.classList.contains('cart-corner-btn')) {

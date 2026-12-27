@@ -271,7 +271,7 @@
         else init();
     })();
 </script>
-<link rel="stylesheet" href="estilos.css?v=202612270845">
+<link rel="stylesheet" href="estilos.css?v=202612270900">
 </head>
 <body>
 <div class="daymar-browser-color-edge" aria-hidden="true"></div>
@@ -1228,7 +1228,7 @@
         document.write('<script src="products.js?v=' + Date.now() + '"><\/script>');
         document.write('<script src="sistema.js?v=' + Date.now() + '"><\/script>');
     </script>
-<script src="tienda.js?v=202612262310"></script>
+<script src="tienda.js?v=202612270900"></script>
 
 <script src="galeria.js?v=202611141530"></script>
 <script src="extras.js?v=3" defer></script>
@@ -1387,27 +1387,24 @@ const firebaseConfig = {
   const contact = document.getElementById('whatsappFloat');
   if (!contact) return;
   const regions = [...document.querySelectorAll('footer .copyright, .faq-compact-row')];
-  let scheduled = false;
-  const update = () => {
-    scheduled = false;
-    const button = contact.getBoundingClientRect();
-    const overlaps = regions.some(region => {
-      const area = region.getBoundingClientRect();
-      return area.width && area.height && button.left < area.right && button.right > area.left && button.top < area.bottom && button.bottom > area.top;
-    });
-    contact.classList.toggle('anniversary-contact-clear', Boolean(overlaps));
+  /* Sin medir en cada movimiento (antes medía al bajar y obligaba al teléfono a recalcular la página):
+     el navegador avisa cuando el pie o las preguntas entran en la franja de abajo donde está el botón. */
+  if (!regions.length || !('IntersectionObserver' in window)) return;
+  const dentro = new Set();
+  let io = null;
+  const armar = () => {
+    if (io) io.disconnect();
+    dentro.clear();
+    const alto = Math.max(60, Math.round(innerHeight - contact.getBoundingClientRect().top + 8));
+    io = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting ? dentro.add(e.target) : dentro.delete(e.target));
+      contact.classList.toggle('anniversary-contact-clear', dentro.size > 0);
+    }, { rootMargin: `-${Math.max(0, innerHeight - alto)}px 0px 0px 0px`, threshold: 0 });
+    regions.forEach(r => io.observe(r));
   };
-  const schedule = () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(update);
-  };
-  addEventListener('scroll', schedule, {passive: true});
-  addEventListener('resize', schedule, {passive: true});
-  addEventListener('load', schedule, {once: true});
-  if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
-  document.fonts?.ready.then(schedule);
-  schedule();
+  let t = 0;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(armar, 250); }, {passive: true});
+  if (document.readyState === 'complete') armar(); else addEventListener('load', armar, {once: true});
 })();
 </script>
 

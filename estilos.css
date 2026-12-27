@@ -73,6 +73,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 /* Android pintaba un recuadro gris al tocar cualquier cosa que responde al toque (ventanas, tarjetas, fondos): se veía como un parpadeo de toda la pantalla */
 html { -webkit-tap-highlight-color: transparent; }
+/* Los productos que no se ven no se recalculan ni se dibujan: con muchos productos cargados la página ya no se traba */
+.product-card { content-visibility: auto; contain-intrinsic-size: auto 420px; }
 button:disabled { cursor: not-allowed; }
 h1, h2, h3, h4, p { margin: 0; }
 [hidden] { display: none !important; }

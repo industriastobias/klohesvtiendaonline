@@ -946,7 +946,12 @@
             img.classList.remove('is-loading');
             if (container) container.classList.remove('is-loading');
             const spin = setTimeout(() => { if (token === previewImgToken && container) container.classList.add('is-loading'); }, 350);
-            if (thumb && thumb !== big) img.src = thumb;
+            // «Empañado suave» (opción A del dueño): la miniatura sale un poco borrosa y se aclara cuando llega la foto grande.
+            const enfocar = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+                if (token === previewImgToken) img.classList.remove('dm-borroso');
+            }));
+            img.classList.remove('dm-borroso');
+            if (thumb && thumb !== big) { img.classList.add('dm-borroso'); img.src = thumb; }
             const pre = new Image();
             pre.onload = () => {
                 if (token !== previewImgToken) return;
@@ -960,11 +965,12 @@
                     }
                     img.src = big;
                     done();
+                    if (img.decode) img.decode().then(enfocar, enfocar); else enfocar();
                     setTimeout(() => { if (token === previewImgToken) img.style.background = ''; }, 600);
                 };
                 if (pre.decode) pre.decode().then(mostrar, mostrar); else mostrar();
             };
-            pre.onerror = () => { if (token !== previewImgToken) return; if (!thumb || thumb === big) img.src = big; done(); };
+            pre.onerror = () => { if (token !== previewImgToken) return; if (!thumb || thumb === big) img.src = big; done(); enfocar(); };
             pre.src = big;
         }
 

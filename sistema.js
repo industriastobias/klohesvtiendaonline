@@ -246,6 +246,9 @@
       var sh = o.firstChild; sh.style.maxWidth = 'none'; sh.style.maxHeight = 'none'; sh.style.height = '100%'; sh.style.borderRadius = '0';
       sh.style.boxSizing = 'border-box'; sh.style.paddingTop = 'calc(20px + env(safe-area-inset-top,0px))'; sh.style.paddingBottom = 'calc(24px + env(safe-area-inset-bottom,0px))';
     }
+    /* en celular la ventana queda encima de la barra de abajo, sin taparla (antes tocar «Favoritos» solo cerraba esta ventana) */
+    var bnav = document.querySelector('.mobile-bottom-nav');
+    if (bnav && getComputedStyle(bnav).display !== 'none' && bnav.offsetHeight) o.style.bottom = bnav.offsetHeight + 'px';
     o.addEventListener('click', function (e) { if (e.target === o) cerrarDlg(); });
     document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
     document.getElementById('dmPedX').onclick = cerrarDlg;
@@ -431,6 +434,11 @@
     o.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { inp.value = b.dataset.c; estado(); ir(); }; });
     if (pref) { inp.value = formatoCodigo(pref); estado(); ir(); }
   }
+  /* tocar otro botón de la barra de abajo cierra esta ventana y hace lo que se eligió */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.mobile-bottom-nav button, .mobile-bottom-nav a');
+    if (b && b.id !== 'dmConsNav' && document.getElementById('dmPedOv')) cerrarDlg();
+  }, true);
   function montarConsulta() {
     ['dmConsHdr', 'dmConsNav'].forEach(function (id) { var hb = document.getElementById(id); if (hb && !hb.dataset.ok) { hb.dataset.ok = '1'; hb.onclick = function () { abrirConsulta(); }; } });
     var tag = document.querySelector('.dm-footer-tagline');

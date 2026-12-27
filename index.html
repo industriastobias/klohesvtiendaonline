@@ -255,6 +255,17 @@
             });
             setActive(items[0]);
             items.forEach(item => item.addEventListener('click', () => setActive(item), { passive: true }));
+            // Al cerrarse Favoritos, Carrito, Tracking o el menú, la barra vuelve a marcar «Novedades».
+            const abierto = () => document.getElementById('dmPedOv') ||
+                document.querySelector('#favoritesModal.active, #cartModal.active, #categoriesMenu.active, #categoriesMenu.open');
+            let t = 0;
+            const revisar = () => { clearTimeout(t); t = setTimeout(() => { if (!abierto()) setActive(items[0]); }, 120); };
+            const mo = new MutationObserver(revisar);
+            mo.observe(document.body, { childList: true });
+            ['favoritesModal', 'cartModal', 'categoriesMenu'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+            });
         };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
         else init();

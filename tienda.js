@@ -1003,7 +1003,9 @@
             const card = document.createElement('div');
             const isFineJewelry = isFineJewelryProduct(product);
             card.className = `product-card daymar-structural-card${isFineJewelry ? ' fine-jewelry-card' : ''}`;
-            card.style.animationDelay = `${index * 0.05}s`;
+            // La espera de la animación va por posición dentro de su tanda (máx. ~0.5 s): antes crecía con la lista
+            // y los productos de abajo tardaban muchos segundos en aparecer y poder tocarse.
+            card.style.animationDelay = `${((index % CONFIG.productsPerPage) * 0.025).toFixed(3)}s`;
             
             const hasStock = Number(product.stock) > 0;            const realIndex = products.indexOf(product);
             const productImages = getProductImages(product);

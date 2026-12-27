@@ -132,17 +132,37 @@
         // FILTROS Y ORDENAMIENTO
         // ==========================================
         function refreshDaymarPrices() {
+            // El sistema reemplaza los productos por objetos nuevos: hay que volver a filtrar desde la lista viva.
+            // (Antes se usaba la lista vieja: las tarjetas quedaban en openPreview(-1) y al tocarlas no pasaba nada.)
             const previousPage = AppState.currentPage;
-            sortProducts();
+            filtrarCatalogo();
+            AppState.currentPage = previousPage;
             const container = document.getElementById('productsContainer');
-            if (container) {
-                container.innerHTML = '';
-                for (let page = 0; page <= previousPage; page++) {
-                    AppState.currentPage = page;
-                    renderProducts();
+            const lista = AppState.filteredProducts.slice(0, (previousPage + 1) * CONFIG.productsPerPage);
+            if (container && !container.querySelector('.product-card.loading')) {
+                if (!lista.length) { container.innerHTML = ''; AppState.currentPage = 0; renderProducts(); }
+                else {
+                    // Solo se rehacen las tarjetas que cambiaron; las demás se quedan como están (sin parpadeo).
+                    const previas = new Map();
+                    container.querySelectorAll('.product-card').forEach(c => { if (c.dataset.bc) previas.set(c.dataset.bc, c); });
+                    const nuevas = lista.map((product, i) => {
+                        const vieja = previas.get(String(product.barcode));
+                        const card = vieja && vieja._firma === firmaTarjeta(product) ? vieja : createProductCard(product, i);
+                        card.style.animation = 'none';
+                        return card;
+                    });
+                    const quedan = new Set(nuevas);
+                    [...container.children].forEach(c => { if (!quedan.has(c)) c.remove(); });
+                    nuevas.forEach((card, i) => { if (container.children[i] !== card) container.insertBefore(card, container.children[i] || null); });
+                    AppState.hasMoreProducts = lista.length < AppState.filteredProducts.length;
+                    const mas = document.getElementById('loadMoreProductsWrap');
+                    if (mas) mas.style.display = AppState.hasMoreProducts ? 'flex' : 'none';
+                    updateCategoryPhotos();
+                    updateProductsCount();
                 }
             }
-            AppState.currentPage = previousPage;
+            // El producto abierto puede haber cambiado de lugar en la lista: se busca por su código.
+            if (currentPreviewIndex !== null) currentPreviewIndex = products.findIndex(p => String(p.barcode) === currentPreviewBarcode);
             updateFavorites();
             updateCart();
             if (currentPreviewIndex !== null && document.getElementById('previewModal')?.classList.contains('active')) {
@@ -154,6 +174,15 @@
                     original.style.display = getDiscountRate(product) > 0 ? '' : 'none';
                 }
             }
+        }
+
+        function firmaTarjeta(product) {
+            return JSON.stringify(product) + '|' + getDiscountRate(product) + '|' + isNewProduct(product);
+        }
+        // Lugar actual del producto de una tarjeta (por código: el lugar cambia cuando se actualiza el catálogo).
+        function dmIdx(el) {
+            const bc = el.closest('.product-card')?.dataset.bc;
+            return products.findIndex(p => String(p.barcode) === bc);
         }
 
         function applySortFilter(value) {
@@ -305,7 +334,7 @@
                     addBtn.innerHTML = isPreventa(product)
                         ? (hay ? '<i class="fas fa-clock" style="margin-right: 0.5rem;"></i> PEDIR EN PREVENTA' : '<i class="fas fa-ban" style="margin-right: 0.5rem;"></i> Preventa agotada')
                         : (hay ? '<i class="fas fa-shopping-bag" style="margin-right: 0.5rem;"></i> AGREGAR AL CARRITO' : '<i class="fas fa-ban" style="margin-right: 0.5rem;"></i> Agotado');
-                    addBtn.onclick = () => addVariantToCart(index, dmVarSel, addBtn);
+                    addBtn.onclick = () => addVariantToCart(products.findIndex(p => p.barcode === product.barcode), dmVarSel, addBtn);
                     if (AppState.cart.some(it => String(it.barcode) === String(v.barcode))) addBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i><span>AÑADIDO</span>';
                 }
             };
@@ -610,7 +639,7 @@
             return { items: some.map(x => x.p), approx: some.length > 0 };
         }
 
-        function applyCatalogFilters() {
+        function filtrarCatalogo() {
             const rawSearch = document.getElementById('searchInput')?.value || '';
             const normalizedSearch = normalizeSearchText(rawSearch);
             AppState.searchTerm = normalizedSearch;
@@ -653,7 +682,11 @@
             AppState.currentPage = 0;
             AppState.hasMoreProducts = true;
             if (AppState.currentSort !== 'default') sortProducts();
+            return { rawSearch, normalizedSearch };
+        }
 
+        function applyCatalogFilters() {
+            const { rawSearch, normalizedSearch } = filtrarCatalogo();
             const container = document.getElementById('productsContainer');
             if (container) container.innerHTML = '';
             renderProducts();
@@ -932,6 +965,7 @@
         // Cambia la foto de la ventana del producto sin oscurecerla ni dejar ver la anterior:
         // primero la miniatura (ya cargada) y la grande cuando esté lista. El indicador solo sale si tarda.
         let previewImgToken = 0;
+        const fotosVistas = new Set();
         function setPreviewImage(img, big, thumb) {
             const token = ++previewImgToken;
             const container = document.querySelector('.preview-image-container');
@@ -951,12 +985,14 @@
                 if (token === previewImgToken) img.classList.remove('dm-borroso');
             }));
             img.classList.remove('dm-borroso');
-            if (thumb && thumb !== big) { img.classList.add('dm-borroso'); img.src = thumb; }
+            // Si la grande ya se vio antes, sale nítida de una vez.
+            if (thumb && thumb !== big) { if (!fotosVistas.has(big)) img.classList.add('dm-borroso'); img.src = thumb; }
             // Sin miniatura (fotos antiguas): se pone su foto de una vez (es la misma de la tarjeta, ya descargada).
             // Antes quedaba un momento la foto del producto anterior y luego cambiaba de golpe.
             else if (big && img.getAttribute('src') !== big) img.src = big;
             const pre = new Image();
             pre.onload = () => {
+                fotosVistas.add(big);
                 if (token !== previewImgToken) return;
                 const mostrar = () => {
                     if (token !== previewImgToken) return;
@@ -1032,7 +1068,9 @@
             // y los productos de abajo tardaban muchos segundos en aparecer y poder tocarse.
             card.style.animationDelay = `${((index % CONFIG.productsPerPage) * 0.025).toFixed(3)}s`;
             
-            const hasStock = Number(product.stock) > 0;            const realIndex = products.indexOf(product);
+            card.dataset.bc = String(product.barcode);
+            card._firma = firmaTarjeta(product);
+            const hasStock = Number(product.stock) > 0;
             const productImages = getProductImages(product);
 ;
             const initial = product.name.charAt(0).toUpperCase();
@@ -1049,7 +1087,7 @@
             card.innerHTML = `
                 <div class="daymar-card-shell">
                   <div class="daymar-card-media">
-                    <div class="product-image-container" role="button" tabindex="0" aria-haspopup="dialog" onclick="openPreview(${realIndex})">
+                    <div class="product-image-container" role="button" tabindex="0" aria-haspopup="dialog" onclick="openPreview(dmIdx(this))">
                     <img src="${getCardProductImage(product)}" 
                          alt="${product.name}" 
                          class="product-image"
@@ -1080,8 +1118,8 @@
                         ${isPreventa(product) ? pvTexto(product) : (hasStock ? `${product.stock} ${Number(product.stock) === 1 ? 'disponible' : 'disponibles'}` : 'Agotado')}
                     </span>
                     <div class="product-card-actions">
-                        <button class="product-details-trigger" type="button" aria-haspopup="dialog" onclick="event.stopPropagation(); openPreview(${realIndex})"><span class="daymar-action-full">Ver detalles</span><span class="daymar-action-mobile">Detalles</span></button>
-                        <button class="cart-corner-btn ${hasStock ? '' : 'out-of-stock'}${isPreventa(product) ? ' pv-btn' : ''}${hasVariants(product) && hasStock ? ' var-btn' : ''}" data-barcode="${product.barcode}" onclick="event.stopPropagation(); ${hasVariants(product) ? `openPreview(${realIndex})` : `addToCart(${realIndex}, this)`}" aria-label="${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Preventa agotada') : (hasStock ? 'AÑADIR AL CARRITO' : 'Producto agotado')}" title="${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Preventa agotada') : (hasStock ? 'AÑADIR AL CARRITO' : 'Agotado')}">
+                        <button class="product-details-trigger" type="button" aria-haspopup="dialog" onclick="event.stopPropagation(); openPreview(dmIdx(this))"><span class="daymar-action-full">Ver detalles</span><span class="daymar-action-mobile">Detalles</span></button>
+                        <button class="cart-corner-btn ${hasStock ? '' : 'out-of-stock'}${isPreventa(product) ? ' pv-btn' : ''}${hasVariants(product) && hasStock ? ' var-btn' : ''}" data-barcode="${product.barcode}" onclick="event.stopPropagation(); ${hasVariants(product) ? 'openPreview(dmIdx(this))' : 'addToCart(dmIdx(this), this)'}" aria-label="${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Preventa agotada') : (hasStock ? 'AÑADIR AL CARRITO' : 'Producto agotado')}" title="${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Preventa agotada') : (hasStock ? 'AÑADIR AL CARRITO' : 'Agotado')}">
                             <i class="fas ${isPreventa(product) ? (hasStock ? 'fa-clock' : 'fa-ban') : (hasStock ? 'fa-shopping-cart' : 'fa-ban')}"></i> <span class="cart-btn-label"><span class="daymar-action-full">${isPreventa(product) ? (hasStock ? 'PEDIR EN PREVENTA' : 'Preventa agotada') : (hasStock ? 'AÑADIR AL CARRITO' : 'Agotado')}</span><span class="daymar-action-mobile">${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Agotada') : (hasStock ? 'Añadir al carrito' : 'Agotado')}</span></span>
                         </button>
                     </div>
@@ -1105,7 +1143,7 @@
             imageAction.addEventListener('keydown', event => {
                 if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    openPreview(realIndex);
+                    openPreview(dmIdx(card));
                 }
             });
             const img = card.querySelector('.product-image');
@@ -1597,12 +1635,14 @@
         // VISTA PREVIA Y STORY
         // ==========================================
         let currentPreviewIndex = null;
+        let currentPreviewBarcode = '';
 
         function openPreview(index) {
             const product = products[index];
             if (!product) return;
 
             currentPreviewIndex = index;
+            currentPreviewBarcode = String(product.barcode || '');
             const viewedBarcode = String(product.barcode || '');
             if (viewedBarcode) {
                 const viewed = AppState.viewedProducts[viewedBarcode] || { count: 0, lastViewed: 0 };
@@ -1682,11 +1722,9 @@
                     : '<i class="fas fa-ban" style="margin-right: 0.5rem;"></i> Agotado';
                 addBtn.title = previewHasStock ? 'AGREGAR AL CARRITO' : 'Producto agotado';
                 addBtn.onclick = () => {
-                    if (previewHasStock) {
-                        addToCart(index, addBtn);
-                    } else {
-                        addToCart(index, addBtn);
-                    }
+                    // por código, no por lugar: si el catálogo se actualizó con el producto abierto, se agregaba otro
+                    const i = products.findIndex(p => p.barcode === product.barcode);
+                    if (i < 0) showNotification('Agotado', 'error'); else addToCart(i, addBtn);
                 };
             }
 

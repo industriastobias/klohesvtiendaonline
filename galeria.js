@@ -13,6 +13,7 @@
   let timer = null;
   let currentMediaRatio = 1;
   let audioEnabled = false;
+  let enVista = true; // fuera de pantalla el video se detiene: seguía trabajando y trababa el teléfono al abrir un producto
   const videoAdvanceTimers = new WeakMap();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -38,7 +39,7 @@
   };
 
   const playVideo = (video) => {
-    if (!video || video.tagName !== 'VIDEO') return;
+    if (!video || video.tagName !== 'VIDEO' || (!enVista && !audioEnabled)) return;
     video.muted = !audioEnabled;
     video.defaultMuted = !audioEnabled;
     video.volume = audioEnabled ? 1 : 0;
@@ -51,7 +52,7 @@
     video.setAttribute('webkit-playsinline', '');
     video.setAttribute('preload', 'auto');
     if (video.readyState === 0 && video.networkState === 0) video.load();
-    const attempt = () => video.play().then(() => scheduleVideoAdvance(video)).catch(() => {});
+    const attempt = () => !enVista && !audioEnabled ? undefined : video.play().then(() => scheduleVideoAdvance(video)).catch(() => {});
     attempt();
     setTimeout(attempt, 120);
     setTimeout(attempt, 700);
@@ -117,7 +118,7 @@
     stopAuto();
     const active = slides[current];
     if (active?.tagName === 'VIDEO') return;
-    if (slides.length > 1 && !document.hidden && !gesture) {
+    if (slides.length > 1 && enVista && !document.hidden && !gesture) {
       // Las imágenes avanzan con un ritmo más ágil; los videos usan su duración real.
       timer = setTimeout(() => {
         if (slides[current]?.tagName !== 'VIDEO') navigate(current + 1);
@@ -408,13 +409,17 @@
   };
   const galleryVisibility = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => {
-        if (entries.some(entry => entry.isIntersecting)) retryActiveVideo();
+        const antes = enVista;
+        enVista = entries[entries.length - 1].isIntersecting;
+        if (enVista) { retryActiveVideo(); if (!antes) startAuto(); }
+        else { stopAuto(); if (!audioEnabled) slides.forEach(s => { if (s.tagName === 'VIDEO') s.pause(); }); }
       }, { threshold: 0.15 })
     : null;
   galleryVisibility?.observe(gallery);
   window.addEventListener('load', retryActiveVideo, { once: true });
   window.addEventListener('pageshow', retryActiveVideo);
   document.addEventListener('visibilitychange', retryActiveVideo);
-  document.addEventListener('touchstart', retryActiveVideo, { passive: true, capture: true });
+  // solo si está detenido: antes cada toque en cualquier parte lo reiniciaba
+  document.addEventListener('touchstart', () => { if (enVista && slides[current]?.paused) retryActiveVideo(); }, { passive: true, capture: true });
   initialize();
 })();

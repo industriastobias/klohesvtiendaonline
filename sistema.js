@@ -78,9 +78,10 @@
       }
     });
   }
+  var firmaCat = null;
   var ready = new Promise(function (done) {
     var cerrado = false, timer = setTimeout(function () { cerrado = true; done(); }, 4000), cache = leerCache();
-    if (cache && Date.now() - cache.t < FRESCO && aplicarCatalogo(cache.p)) { clearTimeout(timer); done(); return; }
+    if (cache && Date.now() - cache.t < FRESCO && aplicarCatalogo(cache.p)) { firmaCat = JSON.stringify(cache.p); clearTimeout(timer); done(); return; }
     rpc('tienda_catalogo').then(function (r) { return r.ok ? r.json() : null; }).then(function (lista) {
       if (Array.isArray(lista)) { guardarCache(lista); if (!cerrado && aplicarCatalogo(lista)) firmaCat = JSON.stringify(lista); return; }
       if (cerrado) return;
@@ -94,7 +95,7 @@
   });
 
   /* Vuelve a pedir el catálogo (stock real) y repinta; también al volver a la pestaña/app */
-  var ultimoRef = Date.now(), firmaCat = null;
+  var ultimoRef = Date.now();
   function refrescarCatalogo() {
     ultimoRef = Date.now();
     rpc('tienda_catalogo').then(function (r) { return r.ok ? r.json() : null; }).then(function (lista) {

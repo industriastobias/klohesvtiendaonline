@@ -208,10 +208,13 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ---------- 12. Vista previa de producto ---------- */
 .preview-modal {
   position: fixed; inset: 0; z-index: 1200; display: none; align-items: center; justify-content: center; padding: 24px;
-  background: rgba(30, 22, 25, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: rgba(30, 22, 25, .6);
 }
 .preview-modal.active { display: flex; animation: dm-fade .28s var(--ease); }
-.preview-modal.is-closing { animation: dm-fade .27s var(--ease) reverse forwards; }
+/* cierre con animación de nombre propio: con la misma al revés no se reiniciaba, la ventana desaparecía de golpe */
+.preview-modal.is-closing { animation: dm-fade-out .27s ease forwards; pointer-events: none; }
+@keyframes dm-fade-out { to { opacity: 0; } }
+@keyframes dm-sheet-out { to { transform: translateY(calc(100% + 40px)); } }
 .preview-content {
   position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); width: min(980px, 100%); max-height: calc(100dvh - 48px);
   background: var(--paper); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-lg);
@@ -323,10 +326,12 @@ h1, h2, h3, h4, p { margin: 0; }
 @keyframes dm-sheet { from { transform: translateY(100%); } to { transform: none; } }
 @media (max-width: 1180px) { .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
-  .preview-modal { padding: 0; align-items: flex-end; background: rgba(30, 22, 25, .66); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .preview-content { grid-template-columns: 1fr; width: 100%; max-height: 94dvh; overflow-y: auto; border-radius: 22px 22px 0 0; overscroll-behavior: contain; }
-  .preview-modal.active .preview-content { animation: dm-sheet .4s var(--ease); }
-  .preview-modal.is-closing .preview-content { animation: dm-sheet .27s var(--ease) reverse forwards; }
+  .preview-modal { padding: 0; align-items: flex-end; background: transparent; }
+  /* en celular solo se mueve la hoja: sin oscurecer ni transparentar toda la pantalla (se veía como parpadeo) */
+  .preview-modal.active, .preview-modal.is-closing { animation: none; }
+  .preview-content { grid-template-columns: 1fr; width: 100%; max-height: 94dvh; overflow-y: auto; border-radius: 22px 22px 0 0; overscroll-behavior: contain; will-change: transform; box-shadow: 0 -6px 28px rgba(30, 22, 25, .28); }
+  .preview-modal.active .preview-content { animation: dm-sheet .32s var(--ease); }
+  .preview-modal.is-closing .preview-content { animation: dm-sheet-out .27s ease-in forwards; }
   .preview-image-container { flex: none; }
   .preview-image { aspect-ratio: 1 / 1; max-height: 52dvh; }
   .preview-details { overflow: visible; padding: 22px 22px calc(26px + var(--safe-b)); }
@@ -1442,7 +1447,7 @@ button, a, [role="button"], .cart-item, #cartItems, .dm-cart-body, .remove-item,
 }
 
 /* Galería de la vista previa: puntos minimalistas, sin números ni flechas en celular */
-.preview-gallery-counter { display: flex; gap: 6px; align-items: center; padding: 6px 9px; background: rgba(30, 22, 25, .28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 0; }
+.preview-gallery-counter { display: flex; gap: 6px; align-items: center; padding: 6px 9px; background: rgba(30, 22, 25, .42); font-size: 0; }
 .preview-gallery-counter i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .55); transition: width .3s ease, background .3s ease; }
 .preview-gallery-counter i.on { width: 18px; background: #fff; }
 @media (hover: none), (pointer: coarse) { .preview-gallery-controls { display: none !important; } }

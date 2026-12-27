@@ -942,12 +942,28 @@
                 if (container) container.classList.remove('is-loading');
             };
             img.onload = null; img.onerror = null;
+            img.style.background = '';
             img.classList.remove('is-loading');
             if (container) container.classList.remove('is-loading');
             const spin = setTimeout(() => { if (token === previewImgToken && container) container.classList.add('is-loading'); }, 350);
             if (thumb && thumb !== big) img.src = thumb;
             const pre = new Image();
-            pre.onload = () => { if (token !== previewImgToken) return; img.src = big; done(); };
+            pre.onload = () => {
+                if (token !== previewImgToken) return;
+                const mostrar = () => {
+                    if (token !== previewImgToken) return;
+                    // Mientras el navegador dibuja la foto grande, la actual queda de fondo: así no se ve el hueco beige (parpadeo).
+                    const actual = img.currentSrc || img.src;
+                    if (actual && actual !== big) {
+                        const fit = getComputedStyle(img).objectFit === 'contain' ? 'contain' : 'cover';
+                        img.style.background = `var(--sand) url("${actual.replace(/"/g, '%22')}") center / ${fit} no-repeat`;
+                    }
+                    img.src = big;
+                    done();
+                    setTimeout(() => { if (token === previewImgToken) img.style.background = ''; }, 600);
+                };
+                if (pre.decode) pre.decode().then(mostrar, mostrar); else mostrar();
+            };
             pre.onerror = () => { if (token !== previewImgToken) return; if (!thumb || thumb === big) img.src = big; done(); };
             pre.src = big;
         }

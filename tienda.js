@@ -81,11 +81,21 @@
         }
 
         function initInfiniteScroll() {
-            // La carga de productos ahora se realiza únicamente mediante el botón visible.
-            if (scrollObserver) {
-                scrollObserver.disconnect();
-                scrollObserver = null;
-            }
+            // Los productos se cargan solos al ir bajando (el botón queda como respaldo).
+            if (scrollObserver) { scrollObserver.disconnect(); scrollObserver = null; }
+            const wrap = document.getElementById('loadMoreProductsWrap');
+            if (!wrap || !('IntersectionObserver' in window)) return;
+            scrollObserver = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting) && AppState.hasMoreProducts && !AppState.isLoading) loadMoreProducts();
+            }, { rootMargin: '0px 0px 900px 0px', threshold: 0 });
+            scrollObserver.observe(wrap);
+        }
+        // Después de cargar, si el final sigue cerca (pantallas grandes), se vuelve a revisar.
+        function recheckInfiniteScroll() {
+            const wrap = document.getElementById('loadMoreProductsWrap');
+            if (!scrollObserver || !wrap) return;
+            scrollObserver.unobserve(wrap);
+            requestAnimationFrame(() => scrollObserver && scrollObserver.observe(wrap));
         }
 
         function debounce(func, wait) {
@@ -1083,7 +1093,8 @@
                 AppState.currentPage++;
                 renderProducts();
                 AppState.isLoading = false;
-            }, 400);
+                recheckInfiniteScroll();
+            }, 200);
         }
 
         function updateProductsCount() {

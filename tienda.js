@@ -952,6 +952,9 @@
             }));
             img.classList.remove('dm-borroso');
             if (thumb && thumb !== big) { img.classList.add('dm-borroso'); img.src = thumb; }
+            // Sin miniatura (fotos antiguas): se pone su foto de una vez (es la misma de la tarjeta, ya descargada).
+            // Antes quedaba un momento la foto del producto anterior y luego cambiaba de golpe.
+            else if (big && img.getAttribute('src') !== big) img.src = big;
             const pre = new Image();
             pre.onload = () => {
                 if (token !== previewImgToken) return;

@@ -459,6 +459,16 @@
     if (r.saldo == null || !(Number(r.saldo) > 0)) return '';
     return '<div style="margin:12px auto 0;max-width:300px;display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:#fbf1e6;color:#8a4b14;font-size:14px"><span>Saldo pendiente' + (Number(r.abonado) > 0 ? ' <small style="opacity:.8">(abonado ' + usd(r.abonado) + ')</small>' : '') + '</span><b>' + usd(r.saldo) + '</b></div>';
   }
+  /* Con qué empresa se envió y el número de guía (pedido del dueño 29 dic 2026; viene de tienda_pedido_estado → envia) */
+  function enviaHtml(r, fin, INK, GOLD) {
+    var e = r && r.envia; if (fin || !e || !e.empresa) return '';
+    var rastreo = e.rastreo && /^https:\/\//i.test(e.rastreo) ? e.rastreo : '';
+    return '<div style="margin-top:12px;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(58,22,36,.06);padding:13px 16px;display:flex;align-items:center;gap:12px;text-align:left">' +
+      '<div style="width:40px;height:40px;flex:none;border-radius:12px;background:#f6efe4;color:' + GOLD + ';display:flex;align-items:center;justify-content:center;font-size:17px"><i class="fas fa-truck-fast"></i></div>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:12px;color:#8a7a80">Enviado con</div><div style="font-weight:800;font-size:15.5px;color:' + INK + ';overflow-wrap:anywhere">' + h(e.empresa) + '</div>' +
+      (e.guia ? '<div style="font-size:12.5px;color:#5b4950;margin-top:1px">Guía <b style="font-family:monospace;letter-spacing:.04em">' + h(e.guia) + '</b></div>' : '') + '</div>' +
+      (rastreo ? '<a href="' + h(rastreo) + '" target="_blank" rel="noopener" style="flex:none;padding:7px 12px;border-radius:999px;border:1.5px solid ' + INK + ';color:' + INK + ';font-weight:700;font-size:12.5px;text-decoration:none">Rastrear</a>' : '') + '</div>';
+  }
   function pintarSeguimiento(box, r) {
     var fin = FIN[r.estado], items = Array.isArray(r.items) ? r.items : [], INK = '#3a1624', GOLD = '#c9973f';
     var nivel = fin ? 0 : (NIVEL[r.estado] == null ? 0 : NIVEL[r.estado]);
@@ -483,7 +493,7 @@
         '<div style="width:72px;height:72px;margin:0 auto;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;background:' + (fin ? '#b3392f' : INK) + ';transform:rotate(-6deg)"><i class="fas ' + icono + '"></i></div>' +
         '<div style="margin-top:14px;font-size:23px;font-weight:800;color:' + col + '">' + h(titulo) + '</div>' +
         '<p style="margin:6px auto 0;max-width:300px;font-size:14.5px;line-height:1.45;color:#5b4950">' + h(msg) + '</p>' + saldoHtml(r) + tiles +
-        '<div style="margin-top:18px;padding-top:12px;border-top:1px dashed #e3d6cf;display:flex;justify-content:space-between;font-size:12px;color:#8a7a80"><span style="font:700 12px monospace;letter-spacing:.06em">' + h(vis(r.codigo)) + '</span><span>' + h(cuando) + '</span></div></div>' +
+        '<div style="margin-top:18px;padding-top:12px;border-top:1px dashed #e3d6cf;display:flex;justify-content:space-between;font-size:12px;color:#8a7a80"><span style="font:700 12px monospace;letter-spacing:.06em">' + h(vis(r.codigo)) + '</span><span>' + h(cuando) + '</span></div></div>' + enviaHtml(r, fin, INK, GOLD) +
       '<details style="margin-top:12px;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(58,22,36,.06);padding:2px 16px"><summary style="cursor:pointer;padding:13px 0;font-weight:700;font-size:14px;color:' + INK + ';list-style:none;display:flex;justify-content:space-between"><span><i class="fas fa-bag-shopping" style="color:' + GOLD + ';margin-right:7px"></i>Productos</span><span>' + usd(r.total) + ' ▾</span></summary>' +
         '<div style="padding:0 0 12px;font-size:14px;color:#5b4950">' + items.map(function (x) { return '<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0"><span>' + h(x.cantidad) + ' × ' + h(x.nombre) + '</span><span>' + usd(x.precio * x.cantidad) + '</span></div>'; }).join('') +
         (Number(r.envio) ? '<div style="display:flex;justify-content:space-between;padding:4px 0;color:#8a7a80"><span>Envío</span><span>' + usd(r.envio) + '</span></div>' : '') + '</div></details>' +

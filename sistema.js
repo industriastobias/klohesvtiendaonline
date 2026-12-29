@@ -463,8 +463,10 @@
   function enviaHtml(r, fin, INK, GOLD) {
     var e = r && r.envia; if (fin || !e || !e.empresa) return '';
     var rastreo = e.rastreo && /^https:\/\//i.test(e.rastreo) ? e.rastreo : '';
+    var logo = e.logo && /^https:\/\//i.test(e.logo) ? e.logo : '';
     return '<div style="margin-top:12px;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(58,22,36,.06);padding:13px 16px;display:flex;align-items:center;gap:12px;text-align:left">' +
-      '<div style="width:40px;height:40px;flex:none;border-radius:12px;background:#f6efe4;color:' + GOLD + ';display:flex;align-items:center;justify-content:center;font-size:17px"><i class="fas fa-truck-fast"></i></div>' +
+      (logo ? '<div style="width:56px;height:56px;flex:none;border-radius:14px;background:#fff;border:1px solid #efe6df;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box"><img src="' + h(logo) + '" alt="' + h(e.empresa) + '" style="max-width:100%;max-height:100%;object-fit:contain" onerror="this.parentNode.innerHTML=\'<i class=&quot;fas fa-truck-fast&quot; style=&quot;color:' + GOLD + ';font-size:20px&quot;></i>\'"></div>'
+        : '<div style="width:56px;height:56px;flex:none;border-radius:14px;background:#f6efe4;color:' + GOLD + ';display:flex;align-items:center;justify-content:center;font-size:20px"><i class="fas fa-truck-fast"></i></div>') +
       '<div style="flex:1;min-width:0"><div style="font-size:12px;color:#8a7a80">Enviado con</div><div style="font-weight:800;font-size:15.5px;color:' + INK + ';overflow-wrap:anywhere">' + h(e.empresa) + '</div>' +
       (e.guia ? '<div style="font-size:12.5px;color:#5b4950;margin-top:1px">Guía <b style="font-family:monospace;letter-spacing:.04em">' + h(e.guia) + '</b></div>' : '') + '</div>' +
       (rastreo ? '<a href="' + h(rastreo) + '" target="_blank" rel="noopener" style="flex:none;padding:7px 12px;border-radius:999px;border:1.5px solid ' + INK + ';color:' + INK + ';font-weight:700;font-size:12.5px;text-decoration:none">Rastrear</a>' : '') + '</div>';

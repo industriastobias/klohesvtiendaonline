@@ -461,16 +461,20 @@
   }
   /* Con qué empresa se envió y el número de guía (pedido del dueño 29 dic 2026; viene de tienda_pedido_estado → envia) */
   function enviaHtml(r, fin, INK, GOLD) {
+    /* tarjeta compacta en una fila (pedido del dueño 30 dic 2026): logo · «Enviado con Xpress» / «Guía N» · estado a la derecha */
     var e = r && r.envia; if (fin || !e || !e.empresa) return '';
-    var rastreo = e.rastreo && /^https:\/\//i.test(e.rastreo) ? e.rastreo : '';
     var logo = e.logo && /^https:\/\//i.test(e.logo) ? e.logo : '';
-    return '<div style="margin-top:12px;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(58,22,36,.06);padding:13px 16px;display:flex;align-items:center;gap:12px;text-align:left">' +
-      (logo ? '<div style="width:56px;height:56px;flex:none;border-radius:14px;background:#fff;border:1px solid #efe6df;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box"><img src="' + h(logo) + '" alt="' + h(e.empresa) + '" style="max-width:100%;max-height:100%;object-fit:contain" onerror="this.parentNode.innerHTML=\'<i class=&quot;fas fa-truck-fast&quot; style=&quot;color:' + GOLD + ';font-size:20px&quot;></i>\'"></div>'
-        : '<div style="width:56px;height:56px;flex:none;border-radius:14px;background:#f6efe4;color:' + GOLD + ';display:flex;align-items:center;justify-content:center;font-size:20px"><i class="fas fa-truck-fast"></i></div>') +
-      '<div style="flex:1;min-width:0"><div style="font-size:12px;color:#8a7a80">Enviado con</div><div style="font-weight:800;font-size:15.5px;color:' + INK + ';overflow-wrap:anywhere">' + h(e.empresa) + '</div>' +
-      (e.guia ? '<div style="font-size:12.5px;color:#5b4950;margin-top:1px">Guía <b style="font-family:monospace;letter-spacing:.04em">' + h(e.guia) + '</b></div>' : '') + (e.estado && !/^(Registrado|Creado)/i.test(e.estado) ? '<div style="display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f3ece4;color:#5b4950">' + h(e.estado) + '</div>' : '') + '</div>' +
-      '</div>'; /* sin «Rastrear» de la paquetería: el cliente sigue su pedido aquí (pedido del dueño 30 dic 2026) */
+    var est = e.estado && !/^(Registrado|Creado)/i.test(e.estado) ? e.estado : '';
+    var ico = '<i class="fas fa-truck-fast" style="color:' + GOLD + ';font-size:15px"></i>';
+    return '<div style="margin-top:10px;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(58,22,36,.06);padding:9px 12px;display:flex;align-items:center;gap:10px;text-align:left">' +
+      '<div style="width:38px;height:38px;flex:none;border-radius:10px;background:' + (logo ? '#fff;border:1px solid #efe6df' : '#f6efe4') + ';display:flex;align-items:center;justify-content:center;padding:4px;box-sizing:border-box">' +
+        (logo ? '<img src="' + h(logo) + '" alt="' + h(e.empresa) + '" style="max-width:100%;max-height:100%;object-fit:contain" onerror="this.parentNode.innerHTML=\'<i class=&quot;fas fa-truck-fast&quot; style=&quot;color:' + GOLD + ';font-size:15px&quot;></i>\'">' : ico) + '</div>' +
+      '<div style="flex:1;min-width:0;line-height:1.25"><div style="font-size:13.5px;color:' + INK + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="color:#8a7a80">Enviado con</span> <b>' + h(e.empresa) + '</b></div>' +
+      (e.guia ? '<div style="font-size:12px;color:#5b4950">Guía <b style="font-family:monospace;letter-spacing:.03em">' + h(e.guia) + '</b></div>' : '') + '</div>' +
+      (est ? '<span style="flex:none;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f3ece4;color:#5b4950;white-space:nowrap">' + h(est) + '</span>' : '') +
+      '</div>';
   }
+
   function pintarSeguimiento(box, r) {
     var fin = FIN[r.estado], items = Array.isArray(r.items) ? r.items : [], INK = '#3a1624', GOLD = '#c9973f';
     var nivel = fin ? 0 : (NIVEL[r.estado] == null ? 0 : NIVEL[r.estado]);

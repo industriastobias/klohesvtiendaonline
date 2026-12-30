@@ -42,17 +42,22 @@
   function leerCache() { try { var c = JSON.parse(localStorage.getItem(CK) || 'null'); return c && Array.isArray(c.p) ? c : null; } catch (e) { return null; } }
   function guardarCache(p) { try { localStorage.setItem(CK, JSON.stringify({ t: Date.now(), p: p })); } catch (e) {} }
   function aplicarCatalogo(lista) {
+    /* Seguridad (30 dic 2026): los textos del catálogo se limpian antes de mostrarlos, para que nadie pueda esconder código
+       en un nombre, descripción, código o foto. */
+    var T = function (v) { return String(v == null ? '' : v).replace(/[<>]/g, '').replace(/"/g, '\u201D').replace(/'/g, '\u2019').replace(/`/g, '\u00B4'); };
+    var C = function (v) { return String(v == null ? '' : v).replace(/[^A-Za-z0-9_.\-]/g, ''); };
+    var U = function (v) { v = String(v == null ? '' : v); return /^https:\/\/[^\s"'<>()\\`]+$/.test(v) ? v : ''; };
     if (typeof products === 'undefined' || !Array.isArray(products) || !Array.isArray(lista)) return false;
-    var nuevos = lista.filter(function (x) { return x && x.barcode && x.name; }).map(function (x) {
-      var o = { name: String(x.name), price: Number(x.price) || 0, stock: Math.max(0, Number(x.stock) || 0), barcode: String(x.barcode), category: x.category || 'Otros', _sistema: true, discount: Math.max(0, Math.min(90, Number(x.discount) || 0)) };
+    var nuevos = lista.filter(function (x) { return x && x.barcode && x.name && C(x.barcode); }).map(function (x) {
+      var o = { name: T(x.name), price: Number(x.price) || 0, stock: Math.max(0, Number(x.stock) || 0), barcode: C(x.barcode), category: x.category ? T(x.category) : 'Otros', _sistema: true, discount: Math.max(0, Math.min(90, Number(x.discount) || 0)) };
       if (x.alta) { var ta = Date.parse(x.alta); if (ta) o.alta = ta; }
-      if (x.foto) o.foto = String(x.foto);
-      if (x.description) o.description = String(x.description);
-      if (Array.isArray(x.images) && x.images.length) o.images = x.images.map(String);
-      if (Array.isArray(x.thumbs) && x.thumbs.length) o.thumbs = x.thumbs.map(String);
-      if (Array.isArray(x.variants) && x.variants.length) o.variants = x.variants.filter(function (v) { return v && v.barcode && v.nombre; }).map(function (v) { return { nombre: String(v.nombre), barcode: String(v.barcode), stock: Math.max(0, Number(v.stock) || 0), foto: v.foto ? String(v.foto) : null }; });
+      if (U(x.foto)) o.foto = U(x.foto);
+      if (x.description) o.description = T(x.description);
+      if (Array.isArray(x.images) && x.images.length) o.images = x.images.map(U).filter(Boolean);
+      if (Array.isArray(x.thumbs) && x.thumbs.length) o.thumbs = x.thumbs.map(U).filter(Boolean);
+      if (Array.isArray(x.variants) && x.variants.length) o.variants = x.variants.filter(function (v) { return v && v.barcode && v.nombre; }).map(function (v) { return { nombre: T(v.nombre), barcode: C(v.barcode), stock: Math.max(0, Number(v.stock) || 0), foto: U(v.foto) || null }; });
       if (o.variants && !o.variants.length) delete o.variants;
-      if (x.preventa) { o.preventa = true; if (x.llega) o.llega = String(x.llega); o.anticipo = x.anticipo == null || isNaN(Number(x.anticipo)) ? 50 : Math.max(0, Math.min(100, Number(x.anticipo))); o.cupo = x.cupo == null ? null : Math.max(0, Number(x.cupo) || 0); }
+      if (x.preventa) { o.preventa = true; if (x.llega) o.llega = T(x.llega); o.anticipo = x.anticipo == null || isNaN(Number(x.anticipo)) ? 50 : Math.max(0, Math.min(100, Number(x.anticipo))); o.cupo = x.cupo == null ? null : Math.max(0, Number(x.cupo) || 0); }
       return o;
     });
     /* "NUEVO": solo los 70 agregados más recientemente (evita marcar todo si se cargó mucho de golpe) */

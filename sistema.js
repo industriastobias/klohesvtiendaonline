@@ -163,7 +163,6 @@
   /* En Android, wa.me puede abrirse con WhatsApp Business aunque el cliente no lo tenga registrado («No se puede abrir el enlace con WhatsApp Business»).
      Se pide directamente el WhatsApp normal; si no está instalado, el navegador sigue con el enlace wa.me de siempre.
      Dentro de Facebook, Instagram, etc. y en iPhone o computadora se usa el enlace normal. */
-  var ultimoWA = '';
   function enlaceDirecto(url) {
     var ua = navigator.userAgent || '', m = /^https:\/\/wa\.me\/(\d+)(?:\?text=([^&#]*))?/.exec(url || '');
     if (!m || !/Android/i.test(ua) || !/Chrome\/|SamsungBrowser/i.test(ua) || /; ?wv\)|FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview|Line\//i.test(ua)) return '';
@@ -174,8 +173,7 @@
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest && ev.target.closest('a[href^="https://wa.me/"]');
     if (!a || ev.defaultPrevented) return;
-    if (a.id === 'whatsappBtn') { try { aplicarAlEnlace(); } catch (e) {} ultimoWA = a.href; }
-    if (a.hasAttribute('data-wa-normal')) return;
+    if (a.id === 'whatsappBtn') { try { aplicarAlEnlace(); } catch (e) {} }
     var directo = enlaceDirecto(a.href);
     if (directo) { ev.preventDefault(); location.href = directo; }
   });
@@ -406,10 +404,7 @@
     var o = abrirDlg('Tu número de pedido',
       '<p style="margin:0 0 10px;font-size:14px">Guárdalo para consultar el estado de tu pedido cuando quieras.</p>' +
       '<div style="font:700 28px/1.2 monospace;letter-spacing:.04em;text-align:center;padding:14px;border:2px dashed var(--wine,#6b2d3e);border-radius:14px;margin-bottom:12px;user-select:all">' + h(c) + '</div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="dmPedCp" style="' + BTN + 'flex:1;background:var(--wine,#6b2d3e);color:#fff">Copiar número</button><button type="button" id="dmPedCons" style="' + BTN + 'flex:1;background:transparent;color:var(--wine,#6b2d3e);border:1.5px solid var(--wine,#6b2d3e)">Ver estado</button></div>' +
-      /* al apartarse el pedido el carrito queda sin botón: si WhatsApp no se abrió o se canceló, aquí se vuelve a intentar */
-      (ultimoWA ? '<p style="margin:14px 0 8px;font-size:13px;text-align:center">¿No se abrió WhatsApp? Envíanos tu pedido desde aquí:</p>' +
-        '<a id="dmPedWa" data-wa-normal href="' + h(ultimoWA) + '" target="_blank" rel="noopener" style="' + BTN + 'display:block;box-sizing:border-box;width:100%;background:#1f8f4e;color:#fff"><i class="fab fa-whatsapp" aria-hidden="true"></i> Abrir WhatsApp</a>' : ''));
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="dmPedCp" style="' + BTN + 'flex:1;background:var(--wine,#6b2d3e);color:#fff">Copiar número</button><button type="button" id="dmPedCons" style="' + BTN + 'flex:1;background:transparent;color:var(--wine,#6b2d3e);border:1.5px solid var(--wine,#6b2d3e)">Ver estado</button></div>');
     o.querySelector('#dmPedCp').onclick = function () { var b = this; try { navigator.clipboard.writeText(c).then(function () { b.textContent = '¡Copiado!'; }); } catch (e) { b.textContent = c; } };
     o.querySelector('#dmPedCons').onclick = function () { abrirConsulta(c); };
   }

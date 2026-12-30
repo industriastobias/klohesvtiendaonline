@@ -469,7 +469,7 @@
         : '<div style="width:56px;height:56px;flex:none;border-radius:14px;background:#f6efe4;color:' + GOLD + ';display:flex;align-items:center;justify-content:center;font-size:20px"><i class="fas fa-truck-fast"></i></div>') +
       '<div style="flex:1;min-width:0"><div style="font-size:12px;color:#8a7a80">Enviado con</div><div style="font-weight:800;font-size:15.5px;color:' + INK + ';overflow-wrap:anywhere">' + h(e.empresa) + '</div>' +
       (e.guia ? '<div style="font-size:12.5px;color:#5b4950;margin-top:1px">Guía <b style="font-family:monospace;letter-spacing:.04em">' + h(e.guia) + '</b></div>' : '') + (e.estado && !/^(Registrado|Creado)/i.test(e.estado) ? '<div style="display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f3ece4;color:#5b4950">' + h(e.estado) + '</div>' : '') + '</div>' +
-      (rastreo ? '<a href="' + h(rastreo) + '" target="_blank" rel="noopener" style="flex:none;padding:7px 12px;border-radius:999px;border:1.5px solid ' + INK + ';color:' + INK + ';font-weight:700;font-size:12.5px;text-decoration:none">Rastrear</a>' : '') + '</div>';
+      '</div>'; /* sin «Rastrear» de la paquetería: el cliente sigue su pedido aquí (pedido del dueño 30 dic 2026) */
   }
   function pintarSeguimiento(box, r) {
     var fin = FIN[r.estado], items = Array.isArray(r.items) ? r.items : [], INK = '#3a1624', GOLD = '#c9973f';

@@ -1747,7 +1747,10 @@
             if (!product) return;
             const price = getProductPrice(product);
             const message = `Hola DAYMAR, quiero consultar disponibilidad de este producto:\n\n*${product.name}*\nCódigo: ${product.barcode}\nPrecio: $${price.toFixed(2)}\n\n¿Me pueden ayudar?`;
-            window.open(`https://wa.me/${CONFIG.phoneNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+            const enlace = `https://wa.me/${CONFIG.phoneNumber}?text=${encodeURIComponent(message)}`;
+            const directo = window.dmEnlaceWA?.(enlace);
+            if (directo) { window.location.href = directo; return; }
+            window.open(enlace, '_blank', 'noopener,noreferrer');
         }
 
         function shareProduct() {

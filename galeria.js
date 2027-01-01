@@ -304,6 +304,9 @@
     const timeout = setTimeout(() => controller.abort(), 25000);
     try {
       const manifestURL = new URL(gallery.dataset.galleryManifest, document.baseURI);
+      /* Portada «B · foto enmarcada con fondo difuminado» (2 ene 2027): con data-gallery-dual las fotos están en
+         pc/ (anchas, para computadora y tablet ≥900 px) y cel/ (cuadradas); ambas con la marca de agua DAYMAR. */
+      const mediaURL = gallery.dataset.galleryDual ? new URL(matchMedia('(min-width: 900px)').matches ? 'pc/' : 'cel/', manifestURL) : manifestURL;
       let filenames, lastErr;
       for (let intento = 0; intento < 3 && !filenames; intento++) {
         try {
@@ -348,7 +351,7 @@
           slide.setAttribute('muted', '');
           slide.setAttribute('playsinline', '');
           slide.setAttribute('webkit-playsinline', '');
-          slide.poster = new URL(encodeURIComponent(filename.replace(/\.[^.]+$/, '-poster.jpg')), manifestURL).href;
+          slide.poster = new URL(encodeURIComponent(filename.replace(/\.[^.]+$/, '-poster.jpg')), mediaURL).href;
           slide.setAttribute('aria-label', `DAYMAR / DETALLES PARA CADA DÍA — video ${index + 1}`);
           slide.controls = false;
           slide.removeAttribute('controls');
@@ -383,7 +386,7 @@
         }
 
         slide.addEventListener('error', () => removeBroken(slide));
-        slide.src = new URL(encodeURIComponent(filename), manifestURL).href;
+        slide.src = new URL(encodeURIComponent(filename), mediaURL).href;
         gallery.appendChild(slide);
         if (isVideo && index === 0) {
           requestAnimationFrame(() => playVideo(slide));

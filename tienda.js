@@ -2233,7 +2233,7 @@
                     const modals = ['previewModal', 'storyModal', 'cartModal', 'favoritesModal'];
                     modals.forEach(id => {
                         const el = document.getElementById(id);
-                        if (el && (el.classList.contains('active') || getComputedStyle(el).right === '0px')) {
+                        if (el && el.classList.contains('active')) { /* solo lo que está abierto: cerrados también miden right 0 y Escape abría el carrito o Favoritos */
                             if (id === 'cartModal') toggleCart();
                             else if (id === 'favoritesModal') toggleFavorites();
                             else if (id === 'previewModal') {

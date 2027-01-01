@@ -1632,3 +1632,26 @@ body, .atelier-catalog, .products { background: #fff; }
   .atelier-hero-copy .hero-intro { margin: 0 auto 20px; }
   .atelier-hero-copy .holiday-gift-notes { justify-content: center; }
 }
+/* ===== Pie «A · vino en columnas» (elegido por el dueño el 2 ene 2027) ===== */
+.daymar-faq { display: none !important; }
+footer.nf { background: #662D42; color: #F3E6D3; padding: 48px 0 24px; margin: 0; text-align: left; }
+.nf-w { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; }
+.nf-logo { height: 34px; width: auto; filter: brightness(0) invert(.93) sepia(.2); }
+.nf-brand p { font-size: 14px; line-height: 1.6; color: rgba(243, 230, 211, .8); margin: 12px 0 16px; max-width: 340px; }
+.nf h4 { font-family: var(--font-ui); font-size: 13px; font-weight: 600; color: #E2B45A; margin: 4px 0 12px; letter-spacing: 0; }
+.nf h4.nf-h2 { margin-top: 16px; }
+.nf-col a, .nf-col span { display: block; font-size: 14px; color: #F3E6D3; margin-bottom: 8px; text-decoration: none; transition: color .2s; }
+.nf-col a:hover, .nf-bt a:hover { color: #E2B45A; }
+.nf-pg i { font-size: 22px; vertical-align: middle; }
+.nf-so { display: flex; gap: 8px; }
+.nf-so a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(243, 230, 211, .3); display: grid; place-items: center; color: #F3E6D3; transition: background-color .2s; }
+.nf-so a:hover { background: rgba(243, 230, 211, .12); }
+.nf-bt { max-width: 1200px; margin: 32px auto 0; padding: 16px 24px 0; border-top: 1px solid rgba(243, 230, 211, .18); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: rgba(243, 230, 211, .7); }
+.nf-bt a { color: rgba(243, 230, 211, .85); text-decoration: none; }
+.nf-bt svg { vertical-align: middle; }
+@media (max-width: 699px) {
+  .nf-w { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .nf-brand { grid-column: span 2; }
+  .nf-bt { flex-direction: column; text-align: center; gap: 6px; }
+  footer.nf { padding-bottom: calc(24px + 72px + env(safe-area-inset-bottom, 0px)); }
+}

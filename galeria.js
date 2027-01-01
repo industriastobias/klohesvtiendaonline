@@ -19,6 +19,8 @@
 
   const syncFrameToMedia = (media) => {
     if (!frame || !media) return;
+    // Diseño «A · vitrina clara»: la portada tiene alto fijo (no se ajusta a la foto)
+    if (getComputedStyle(frame).getPropertyValue('--dm-fijo').trim() === '1') return;
     const width = media.tagName === 'VIDEO' ? media.videoWidth : media.naturalWidth;
     const height = media.tagName === 'VIDEO' ? media.videoHeight : media.naturalHeight;
     if (!width || !height) return;

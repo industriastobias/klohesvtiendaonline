@@ -1655,3 +1655,9 @@ footer.nf { background: #662D42; color: #F3E6D3; padding: 48px 0 24px; margin: 0
   .nf-bt { flex-direction: column; text-align: center; gap: 6px; }
   footer.nf { padding-bottom: calc(24px + 72px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Al abrir un producto o el carrito, la página de fondo ya no se mueve de lado: se reserva siempre el espacio de la barra de desplazamiento (pedido del dueño 2 ene 2027) */
+html{overflow-x:hidden;overflow-y:auto;scrollbar-gutter:stable}
+body{overflow-x:clip}
+html.dm-lock{overflow:hidden}
+html.dm-lock body{overflow:visible!important;overflow-x:clip!important}

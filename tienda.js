@@ -1,3 +1,8 @@
+/* Ventanas abiertas (producto, carrito…): bloquear el fondo en <html> para que la barra de desplazamiento guarde su espacio
+   y la página de atrás no se corra de lado (pedido del dueño 2 ene 2027) */
+(function(){var H=document.documentElement;function ver(){var b=document.body;H.classList.toggle('dm-lock',!!b&&b.style.overflow==='hidden')}
+ function ini(){ver();new MutationObserver(ver).observe(document.body,{attributes:true,attributeFilter:['style']})}
+ if(document.body)ini();else document.addEventListener('DOMContentLoaded',ini)})();
         // ==========================================
         // CONFIGURACION
         // ==========================================

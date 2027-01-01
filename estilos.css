@@ -513,7 +513,7 @@ html.catalog-sort-open, html.cart-extra-open, html.daymar-welcome-open { overflo
   font-size: 10.5px; font-weight: 600; letter-spacing: .02em; text-transform: none;
 }
 .atelier-topline-viewport { height: 100%; display: flex; align-items: center; overflow: hidden; }
-.atelier-topline-track { display: flex; width: max-content; }
+.atelier-topline-track { display: flex; width: max-content; animation: dm-marquee 40s linear infinite; }
 .atelier-topline:hover .atelier-topline-track { animation-play-state: paused; }
 .atelier-topline-copy { display: flex; align-items: center; flex: none; }
 .atelier-topline-copy span { white-space: nowrap; padding: 0 26px; position: relative; }
@@ -1519,8 +1519,6 @@ button, a, [role="button"], .cart-item, #cartItems, .dm-cart-body, .remove-item,
 .product-card .product-details-trigger { display: none; }
 .product-card-actions { grid-template-columns: 1fr; }
 .product-card .cart-corner-btn { width: 100%; }
-.atelier-topline-viewport { justify-content: center; }
-.atelier-topline-copy[aria-hidden="true"] { display: none; }
 #dmRegalo { position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 900; max-width: 420px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 16px; background: #fff; border: 1px solid rgba(102, 45, 66, .14); border-radius: 14px; box-shadow: 0 8px 24px -12px rgba(40, 10, 20, .35); color: #3a2a30; font-size: 14px; line-height: 1.3; transition: opacity .25s, transform .25s; }
 #dmRegalo[hidden] { display: none; }
 #dmRegalo.fuera { opacity: 0; transform: translateY(8px); pointer-events: none; }
@@ -1529,18 +1527,15 @@ button, a, [role="button"], .cart-item, #cartItems, .dm-cart-body, .remove-item,
 #dmRegalo small { color: #6f6166; font-size: 12px; }
 #dmRegalo .dmr-ver { margin-left: auto; flex: none; background: #662D42; color: #fff; border: 0; border-radius: 10px; padding: 8px 16px; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer; }
 #dmRegalo .dmr-x { flex: none; background: none; border: 0; color: #8a7a80; font-size: 20px; line-height: 1; padding: 4px 8px; cursor: pointer; }
-@media (max-width: 599px) { .atelier-topline-copy span:not(:nth-child(2)) { display: none; } .atelier-topline-copy span::after { display: none; } }
-.atelier-topline-copy span:last-child::after { display: none; }
 @media (max-width: 899px) { #dmRegalo { right: 80px; margin: 0; bottom: calc(var(--dm-bn, 64px) + 12px); } }
 
 /* ===== «A · Vitrina clara» (elegido por el dueño el 2 ene 2027) ===== */
 body, .atelier-catalog, .products { background: #fff; }
-.atelier-topline { display: none; }
 .atelier-header { background: #fff; border-bottom: 1px solid rgba(42, 29, 34, .08); }
 .dm-catnav { display: none; }
 /* Portada: foto a todo lo ancho con el texto encima (computadora) */
 .atelier-hero { background: #fff; }
-.atelier-hero-copy .eyebrow, .holiday-gift-notes, .atelier-hero-note { display: none !important; }
+.atelier-hero-note { display: none !important; }
 .dmA-cta { display: inline-block; padding: 14px 24px; border-radius: 10px; background: #fff; color: var(--wine); font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .2s, color .2s; }
 .dmA-cta:hover { background: var(--wine); color: #fff; }
 @media (min-width: 900px) {
@@ -1621,3 +1616,19 @@ body, .atelier-catalog, .products { background: #fff; }
 #catalogo .atelier-category-rail { justify-content: flex-start !important; }
 #catalogo .atelier-category-rail > :first-child { margin-left: auto; }
 #catalogo .atelier-category-rail > :last-child { margin-right: auto; }
+/* Letras originales de la portada (pedido del dueño 2 ene 2027) */
+@media (min-width: 900px) {
+  .atelier-hero-copy .eyebrow { color: #E2B45A; margin-bottom: 16px; }
+  .atelier-hero-copy h1 { font-size: clamp(56px, 6vw, 88px); line-height: .98; }
+  .atelier-hero-copy h1 em { color: #fff; }
+  .atelier-hero-copy .holiday-gift-notes span { color: #fff; }
+  .atelier-hero-copy .holiday-gift-notes i { color: #E2B45A; }
+  .atelier-hero-art::after { background: linear-gradient(90deg, rgba(50, 16, 28, .62), rgba(50, 16, 28, .22) 55%, transparent 78%); }
+}
+@media (max-width: 899px) {
+  .atelier-hero-copy { text-align: center; padding: 24px 16px 8px; }
+  .atelier-hero-copy .eyebrow { margin-bottom: 12px; }
+  .atelier-hero-copy h1 { font-size: 52px; line-height: .98; }
+  .atelier-hero-copy .hero-intro { margin: 0 auto 20px; }
+  .atelier-hero-copy .holiday-gift-notes { justify-content: center; }
+}

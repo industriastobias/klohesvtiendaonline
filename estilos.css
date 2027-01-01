@@ -1662,7 +1662,7 @@ body{overflow-x:clip}
 html.dm-lock{overflow:hidden}
 html.dm-lock body{overflow:visible!important;overflow-x:clip!important}
 
-/* Favoritos y carrito en celular: panel de arriba abajo desde la derecha, dejando ver la tienda a la izquierda, como en computadora (pedido del dueño 2 ene 2027) */
+/* Favoritos en celular (el carrito sigue a pantalla completa): panel de arriba abajo desde la derecha, dejando ver la tienda a la izquierda, como en computadora (pedido del dueño 2 ene 2027) */
 @media (max-width: 900px) {
-  .cart-modal, .favorites-modal { width: 80%; max-width: 440px; box-shadow: -16px 0 50px rgba(30, 22, 25, .35); }
+  .favorites-modal { width: 80%; max-width: 440px; box-shadow: -16px 0 50px rgba(30, 22, 25, .35); }
 }

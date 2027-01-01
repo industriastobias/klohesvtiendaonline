@@ -1661,3 +1661,13 @@ html{overflow-x:hidden;overflow-y:auto;scrollbar-gutter:stable}
 body{overflow-x:clip}
 html.dm-lock{overflow:hidden}
 html.dm-lock body{overflow:visible!important;overflow-x:clip!important}
+
+/* Favoritos y carrito en celular: tarjeta con espacio a los lados, como en computadora (pedido del dueño 2 ene 2027) */
+@media (max-width: 900px) {
+  .cart-modal, .favorites-modal {
+    top: calc(12px + env(safe-area-inset-top, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px; right: 12px; width: auto; border-radius: 20px; overflow: hidden;
+    transform: translateX(calc(100% + 24px)); box-shadow: 0 20px 60px rgba(30, 22, 25, .35);
+  }
+  .cart-modal.active, .favorites-modal.active { transform: none; }
+}

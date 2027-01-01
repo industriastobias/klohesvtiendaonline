@@ -1061,26 +1061,7 @@
     }
   }, true);
 
-  // «A · tienda tranquila» (1 ene 2027): ya no se abre sola; abajo sale un aviso pequeño «Tienes un regalo · Ver».
-  let quitado = false;
-  try { quitado = sessionStorage.getItem('dm_regalo_x') === '1'; } catch (e) {}
-  if (!quitado && !window.__dmDirecto) {
-    const bar = document.createElement('div');
-    bar.id = 'dmRegalo';
-    bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'Regalo de bienvenida');
-    bar.innerHTML = '<i class="fas fa-gift" aria-hidden="true"></i><div><b>Tienes un regalo</b><small>Descuentos de bienvenida</small></div><button type="button" class="dmr-ver">Ver</button><button type="button" class="dmr-x" aria-label="Quitar aviso">×</button>';
-    const nav = document.querySelector('.mobile-bottom-nav');
-    const medir = () => { if (nav && nav.offsetHeight) document.documentElement.style.setProperty('--dm-bn', nav.offsetHeight + 'px'); };
-    medir(); addEventListener('resize', medir, {passive: true});
-    bar.querySelector('.dmr-ver').addEventListener('click', show);
-    bar.querySelector('.dmr-x').addEventListener('click', () => {
-      bar.classList.add('fuera');
-      try { sessionStorage.setItem('dm_regalo_x', '1'); } catch (e) {}
-      setTimeout(() => bar.remove(), 260);
-    });
-    document.body.append(bar);
-  }
+  // El regalo de bienvenida ya no se muestra (ni ventana ni aviso): pedido del dueño 2 ene 2027.
 })();
     </script>
 

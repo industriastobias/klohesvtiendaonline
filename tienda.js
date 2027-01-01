@@ -256,6 +256,8 @@
         }
         
         const NUEVO_DIAS = 50;
+        /* Nombres guardados TODO EN MAYÚSCULAS se muestran «Anillo» (revisión unslop, 1 ene 2027) */
+        function dmNombreVis(n) { n = String(n || ''); return /[a-záéíóúñ]/.test(n) || !/[A-ZÁÉÍÓÚÑ]{2}/.test(n) ? n : n.charAt(0) + n.slice(1).toLowerCase(); }
         /* Preventa (próxima colección): stock = cupo que queda; cupo null = sin límite */
         function isPreventa(product) { return !!(product && product.preventa); }
         function pvFecha(product) { if (!product || !product.llega) return ''; try { return new Date(product.llega + 'T12:00:00').toLocaleDateString('es-SV', { day: 'numeric', month: 'short' }).replace('.', ''); } catch (e) { return ''; } }
@@ -333,9 +335,9 @@
                     addBtn.classList.remove('added');
                     addBtn.innerHTML = isPreventa(product)
                         ? (hay ? '<i class="fas fa-clock" style="margin-right: 0.5rem;"></i> PEDIR EN PREVENTA' : '<i class="fas fa-ban" style="margin-right: 0.5rem;"></i> Preventa agotada')
-                        : (hay ? '<i class="fas fa-shopping-bag" style="margin-right: 0.5rem;"></i> AGREGAR AL CARRITO' : '<i class="fas fa-ban" style="margin-right: 0.5rem;"></i> Agotado');
+                        : (hay ? '<i class="fas fa-shopping-bag" style="margin-right: 0.5rem;"></i> Agregar al carrito' : '<i class="fas fa-ban" style="margin-right: 0.5rem;"></i> Agotado');
                     addBtn.onclick = () => addVariantToCart(products.findIndex(p => p.barcode === product.barcode), dmVarSel, addBtn);
-                    if (AppState.cart.some(it => String(it.barcode) === String(v.barcode))) addBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i><span>AÑADIDO</span>';
+                    if (AppState.cart.some(it => String(it.barcode) === String(v.barcode))) addBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i><span>Añadido</span>';
                 }
             };
             box.innerHTML = '<div class="dm-var-l"></div><div class="dm-var-g">' + V.map((v, k) => {
@@ -449,8 +451,8 @@
         }
 
         const categoryDisplayNames = {
-            'todos': 'TODOS',
-            'oro-plata': 'ORO Y PLATA',
+            'todos': 'Todos',
+            'oro-plata': 'Oro y plata',
             'reloj': 'Relojes',
             'anillo': 'Anillos',
             'aritos': 'Aritos',
@@ -1085,11 +1087,11 @@
             const productPrice = getProductPrice(product);
             const productText = `${product.name || ''} ${product.description || ''} ${product.material || ''}`.toLowerCase();
             const fineMaterial = /plata|silver|925/.test(productText)
-                ? 'PLATA 925'
+                ? 'Plata 925'
                 : /oro|gold|au\d/.test(productText)
-                    ? 'ORO'
-                    : 'ORO Y PLATA';
-            const fineMaterialClass = fineMaterial.includes('PLATA') ? 'silver' : fineMaterial === 'ORO' ? 'gold' : 'mixed';
+                    ? 'Oro'
+                    : 'Oro y plata';
+            const fineMaterialClass = fineMaterial.includes('Plata') ? 'silver' : fineMaterial === 'Oro' ? 'gold' : 'mixed';
 
             card.innerHTML = `
                 <div class="daymar-card-shell">
@@ -1104,17 +1106,17 @@
                          data-cands="${encodeURIComponent(JSON.stringify([...new Set([getCardProductImage(product), getPrimaryProductImage(product), product.foto].filter(Boolean))]))}"
                          onerror="dmImgFallo(this)"
                          onload="this.classList.add('loaded')">                    <div class="image-placeholder" data-initial="${initial}"></div>
-                    ${isNewProduct(product) && !isPreventa(product) ? '<div class="dm-nuevo-tag">NUEVO</div>' : ''}
-                    ${isPreventa(product) ? '<div class="dm-nuevo-tag pv-tag">PREVENTA</div>' : ''}
-                    ${getDiscountRate(product) > 0 ? `<div class="discount-tag dm-offer-tag"><span>OFERTA</span><strong>-${Math.round(getDiscountRate(product) * 100)}%</strong></div>` : ''}
+                    ${isNewProduct(product) && !isPreventa(product) ? '<div class="dm-nuevo-tag">Nuevo</div>' : ''}
+                    ${isPreventa(product) ? '<div class="dm-nuevo-tag pv-tag">Preventa</div>' : ''}
+                    ${getDiscountRate(product) > 0 ? `<div class="discount-tag dm-offer-tag"><span>Oferta</span><strong>-${Math.round(getDiscountRate(product) * 100)}%</strong></div>` : ''}
                     </div>
                     <span class="daymar-card-index">${String(index + 1).padStart(2, '0')}</span>
                   </div>
                   <div class="daymar-card-info">
                     <div class="daymar-card-rule"></div>
                     <div class="product-info">
-                    ${isFineJewelry ? `<div class="fine-jewelry-meta"><span>PIEZA ESPECIAL</span><span>${fineMaterial}</span></div>` : ''}
-                    <h3 class="product-name">${product.name}</h3>
+                    ${isFineJewelry ? `<div class="fine-jewelry-meta"><span>Pieza especial</span><span>${fineMaterial}</span></div>` : ''}
+                    <h3 class="product-name">${dmNombreVis(product.name)}</h3>
                     ${dmVarDots(product)}
                     <p class="product-description">${product.description || ''}</p>
                     <div class="product-price-container">
@@ -1126,8 +1128,8 @@
                     </span>
                     <div class="product-card-actions">
                         <button class="product-details-trigger" type="button" aria-haspopup="dialog" onclick="event.stopPropagation(); openPreview(dmIdx(this))"><span class="daymar-action-full">Ver detalles</span><span class="daymar-action-mobile">Detalles</span></button>
-                        <button class="cart-corner-btn ${hasStock ? '' : 'out-of-stock'}${isPreventa(product) ? ' pv-btn' : ''}${hasVariants(product) && hasStock ? ' var-btn' : ''}" data-barcode="${product.barcode}" onclick="event.stopPropagation(); ${hasVariants(product) ? 'openPreview(dmIdx(this))' : 'addToCart(dmIdx(this), this)'}" aria-label="${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Preventa agotada') : (hasStock ? 'AÑADIR AL CARRITO' : 'Producto agotado')}" title="${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Preventa agotada') : (hasStock ? 'AÑADIR AL CARRITO' : 'Agotado')}">
-                            <i class="fas ${isPreventa(product) ? (hasStock ? 'fa-clock' : 'fa-ban') : (hasStock ? 'fa-shopping-cart' : 'fa-ban')}"></i> <span class="cart-btn-label"><span class="daymar-action-full">${isPreventa(product) ? (hasStock ? 'PEDIR EN PREVENTA' : 'Preventa agotada') : (hasStock ? 'AÑADIR AL CARRITO' : 'Agotado')}</span><span class="daymar-action-mobile">${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Agotada') : (hasStock ? 'Añadir al carrito' : 'Agotado')}</span></span>
+                        <button class="cart-corner-btn ${hasStock ? '' : 'out-of-stock'}${isPreventa(product) ? ' pv-btn' : ''}${hasVariants(product) && hasStock ? ' var-btn' : ''}" data-barcode="${product.barcode}" onclick="event.stopPropagation(); ${hasVariants(product) ? 'openPreview(dmIdx(this))' : 'addToCart(dmIdx(this), this)'}" aria-label="${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Preventa agotada') : (hasStock ? 'Añadir al carrito' : 'Producto agotado')}" title="${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Preventa agotada') : (hasStock ? 'Añadir al carrito' : 'Agotado')}">
+                            <i class="fas ${isPreventa(product) ? (hasStock ? 'fa-clock' : 'fa-ban') : (hasStock ? 'fa-shopping-cart' : 'fa-ban')}"></i> <span class="cart-btn-label"><span class="daymar-action-full">${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Preventa agotada') : (hasStock ? 'Añadir al carrito' : 'Agotado')}</span><span class="daymar-action-mobile">${isPreventa(product) ? (hasStock ? 'Pedir en preventa' : 'Agotada') : (hasStock ? 'Añadir al carrito' : 'Agotado')}</span></span>
                         </button>
                     </div>
                     </div>
@@ -1355,7 +1357,7 @@
             if (!label) return;
             const outOfStock = button.classList.contains('out-of-stock');
             const pv = button.classList.contains('pv-btn'), vb = button.classList.contains('var-btn');
-            const full = outOfStock ? (pv ? 'Preventa agotada' : 'Agotado') : vb ? 'ELEGIR COLOR' : added ? 'AÑADIDO' : (pv ? 'PEDIR EN PREVENTA' : 'AÑADIR AL CARRITO');
+            const full = outOfStock ? (pv ? 'Preventa agotada' : 'Agotado') : vb ? 'Elegir color' : added ? 'Añadido' : (pv ? 'Pedir en preventa' : 'Añadir al carrito');
             const compact = outOfStock ? (pv ? 'Agotada' : 'Agotado') : vb ? 'Elegir color' : added ? 'Añadido' : (pv ? 'Pedir en preventa' : 'Añadir al carrito');
             label.innerHTML = `<span class="daymar-action-full">${full}</span><span class="daymar-action-mobile">${compact}</span>`;
         }
@@ -1376,10 +1378,10 @@
                     if (label) setCatalogButtonLabel(button, added);
                 } else {
                     button.innerHTML = added
-                        ? '<i class="fas fa-check" aria-hidden="true"></i><span>AÑADIDO</span>'
+                        ? '<i class="fas fa-check" aria-hidden="true"></i><span>Añadido</span>'
                         : button.classList.contains('pv-btn')
-                            ? '<i class="fas fa-clock" aria-hidden="true"></i><span>PEDIR EN PREVENTA</span>'
-                            : '<i class="fas fa-shopping-bag" aria-hidden="true"></i><span>AÑADIR AL CARRITO</span>';
+                            ? '<i class="fas fa-clock" aria-hidden="true"></i><span>Pedir en preventa</span>'
+                            : '<i class="fas fa-shopping-bag" aria-hidden="true"></i><span>Añadir al carrito</span>';
                 }
             });
         }
@@ -1392,7 +1394,7 @@
                 const label = button.querySelector('.cart-btn-label');
                 if (label) setCatalogButtonLabel(button, true);
             } else {
-                button.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i><span>AÑADIDO</span>';
+                button.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i><span>Añadido</span>';
             }
         }
 
@@ -1725,9 +1727,9 @@
                 addBtn.innerHTML = isPreventa(product)
                     ? (previewHasStock ? '<i class="fas fa-clock" style="margin-right: 0.5rem;"></i> PEDIR EN PREVENTA' : '<i class="fas fa-ban" style="margin-right: 0.5rem;"></i> Preventa agotada')
                     : previewHasStock
-                    ? '<i class="fas fa-shopping-bag" style="margin-right: 0.5rem;"></i> AGREGAR AL CARRITO'
+                    ? '<i class="fas fa-shopping-bag" style="margin-right: 0.5rem;"></i> Agregar al carrito'
                     : '<i class="fas fa-ban" style="margin-right: 0.5rem;"></i> Agotado';
-                addBtn.title = previewHasStock ? 'AGREGAR AL CARRITO' : 'Producto agotado';
+                addBtn.title = previewHasStock ? 'Agregar al carrito' : 'Producto agotado';
                 addBtn.onclick = () => {
                     // por código, no por lugar: si el catálogo se actualizó con el producto abierto, se agregaba otro
                     const i = products.findIndex(p => p.barcode === product.barcode);

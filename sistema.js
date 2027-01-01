@@ -195,7 +195,7 @@
     var st = document.createElement('style'); st.id = 'dmLugCss';
     st.textContent =
       '.dmLugF{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}' +
-      '.dmLugF span{min-width:0}.dmLugF small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}' +
+      '.dmLugF span{min-width:0}.dmLugF small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--gold)}' +
       '.dmLugF b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dmLugF.vacio b{color:var(--muted);font-weight:500}' +
       '.dmLugF i{font-style:normal;color:var(--wine);font-size:17px;line-height:1;margin-top:-6px}.dmLugF:focus-visible{outline:2px solid var(--wine);outline-offset:1px}' +
       '#dmLugOv{position:fixed;inset:0;z-index:100002;background:transparent;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none;transition:visibility 0s linear .24s}' +
@@ -205,11 +205,11 @@
       '#dmLugOv,#dmLugOv *,.dmLugF{-webkit-tap-highlight-color:transparent}' +
       '.dmLugHd{width:40px;height:4px;border-radius:4px;background:var(--line);margin:2px auto 10px;flex:none}' +
       '.dmLugT{display:flex;align-items:center;justify-content:space-between;flex:none}.dmLugT span{font-family:var(--font-display);font-weight:600;font-size:27px;line-height:1.1}' +
-      '.dmLugX{width:34px;height:34px;border-radius:50%;border:0;background:var(--wine-wash);color:var(--wine);font-weight:800;font-size:14px;cursor:pointer;flex:none}' +
+      '.dmLugX{width:34px;height:34px;border-radius:50%;border:0;background:var(--wine-wash);color:var(--wine);font-weight:600;font-size:14px;cursor:pointer;flex:none}' +
       '.dmLugSub{font-size:12.5px;color:var(--muted);margin:2px 0 10px;flex:none}' +
       '.dmLugQ{flex:none;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;background:#fff;color:var(--ink);margin:0 0 4px;outline:0}.dmLugQ:focus{border-color:var(--wine)}' +
       '.dmLugL{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}' +
-      '.dmLugH{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:14px 4px 2px}' +
+      '.dmLugH{font-size:10.5px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--gold);padding:14px 4px 2px}' +
       '.dmLugR{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px;border:0;border-bottom:1px solid #EFE8DC;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}' +
       '.dmLugR:active{background:var(--wine-wash)}.dmLugR.on{color:var(--wine)}.dmLugR .ch{color:#c9bfb3;font-size:18px;font-weight:500}' +
       '.dmLugR .ck{width:22px;height:22px;flex:none;border-radius:50%;background:var(--wine);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}' +
@@ -260,7 +260,7 @@
     var EST = 'width:100%;box-sizing:border-box;margin:0 0 6px;padding:9px 10px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;min-width:0';
     var o = leer(), det = document.createElement('details');
     det.id = 'dmEntrega'; det.style.cssText = 'flex:1 0 100%;margin:2px 0 0;border:0;padding:0;background:transparent';
-    det.innerHTML = '<summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--wine);list-style:none;display:flex;align-items:center;gap:6px;padding:2px 0"><i class="fas fa-location-dot" aria-hidden="true"></i><span style="text-decoration:underline">Dirección de envío</span></summary>' +
+    det.innerHTML = '<summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--wine);list-style:none;display:flex;align-items:center;gap:6px;padding:2px 0"><i class="fas fa-location-dot" aria-hidden="true"></i><span style="text-decoration:underline">Dirección de envío</span></summary>' +
       '<p style="margin:8px 0 6px;font-size:11.5px;color:var(--muted)">Así no tenemos que pedírtelos por WhatsApp. Se guardan solo en tu navegador.</p>' +
       CAMPOS.map(function (c) {
         var sel = c[0] !== 'direccion' ? '' :
@@ -404,11 +404,11 @@
     document.getElementById('dmPedX').onclick = cerrarDlg;
     return o;
   }
-  var BTN = 'display:inline-block;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;text-align:center;';
+  var BTN = 'display:inline-block;border:0;border-radius:12px;padding:12px 16px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;text-align:center;';
   function mostrarNumero(c) {
     var o = abrirDlg('Tu número de pedido',
       '<p style="margin:0 0 10px;font-size:14px">Guárdalo para consultar el estado de tu pedido cuando quieras.</p>' +
-      '<div style="font:700 28px/1.2 monospace;letter-spacing:.04em;text-align:center;padding:14px;border:2px dashed var(--wine,#6b2d3e);border-radius:14px;margin-bottom:12px;user-select:all">' + h(c) + '</div>' +
+      '<div style="font:600 28px/1.2 monospace;letter-spacing:.04em;text-align:center;padding:14px;border:2px dashed var(--wine,#6b2d3e);border-radius:14px;margin-bottom:12px;user-select:all">' + h(c) + '</div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="dmPedCp" style="' + BTN + 'flex:1;background:var(--wine,#6b2d3e);color:#fff">Copiar número</button><button type="button" id="dmPedCons" style="' + BTN + 'flex:1;background:transparent;color:var(--wine,#6b2d3e);border:1.5px solid var(--wine,#6b2d3e)">Ver estado</button></div>');
     o.querySelector('#dmPedCp').onclick = function () { var b = this; try { navigator.clipboard.writeText(c).then(function () { b.textContent = '¡Copiado!'; }); } catch (e) { b.textContent = c; } };
     o.querySelector('#dmPedCons').onclick = function () { abrirConsulta(c); };
@@ -468,15 +468,15 @@
     }).join('');
     box.innerHTML =
       '<div style="text-align:center;padding:6px 0 16px"><div style="width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:' + color + ';color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 8px 20px rgba(107,45,62,.22)"><i class="fas ' + icono + '"></i></div>' +
-      '<div style="font-size:21px;font-weight:800;color:' + color + '">' + h(titulo) + '</div>' +
-      '<div style="font:700 12.5px monospace;letter-spacing:.5px;color:var(--muted,#777);margin-top:4px">' + h(vis(r.codigo)) + '</div>' +
+      '<div style="font-size:21px;font-weight:600;color:' + color + '">' + h(titulo) + '</div>' +
+      '<div style="font:600 12.5px monospace;letter-spacing:.5px;color:var(--muted,#777);margin-top:4px">' + h(vis(r.codigo)) + '</div>' +
       '<div style="font-size:14px;margin:8px auto 0;max-width:320px;line-height:1.4">' + h(msg) + '</div></div>' +
       '<div style="border:1px solid var(--line,#e6dde0);border-radius:16px;padding:16px 14px 14px">' + tl + '</div>' +
-      '<div style="border:1px solid var(--line,#e6dde0);border-radius:16px;padding:12px 14px;margin-top:12px"><div style="font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:' + G + ';margin-bottom:6px">Tu pedido</div>' +
+      '<div style="border:1px solid var(--line,#e6dde0);border-radius:16px;padding:12px 14px;margin-top:12px"><div style="font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:none;color:' + G + ';margin-bottom:6px">Tu pedido</div>' +
       items.map(function (x) { return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0"><span>' + h(x.cantidad) + ' × ' + h(x.nombre) + '</span><span style="white-space:nowrap">' + usd(x.precio * x.cantidad) + '</span></div>'; }).join('') +
       (Number(r.envio) ? '<div style="display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:var(--muted,#777)"><span>Envío</span><span>' + usd(r.envio) + '</span></div>' : '') +
-      '<div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;border-top:1px solid var(--line,#e6dde0);margin-top:6px;padding-top:9px"><span>Total</span><span>' + usd(r.total) + '</span></div></div>' +
-      '<a href="' + WA + '?text=' + encodeURIComponent('Hola DAYMAR, consulto mi pedido ' + vis(r.codigo)) + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;margin:14px auto 0;padding:8px 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;font-size:13.5px;text-decoration:none"><i class="fab fa-whatsapp" style="font-size:16px"></i>Atención al cliente</a>';
+      '<div style="display:flex;justify-content:space-between;font-weight:600;font-size:16px;border-top:1px solid var(--line,#e6dde0);margin-top:6px;padding-top:9px"><span>Total</span><span>' + usd(r.total) + '</span></div></div>' +
+      '<a href="' + WA + '?text=' + encodeURIComponent('Hola DAYMAR, consulto mi pedido ' + vis(r.codigo)) + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;margin:14px auto 0;padding:8px 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:600;font-size:13.5px;text-decoration:none"><i class="fab fa-whatsapp" style="font-size:16px"></i>Atención al cliente</a>';
   }
   function saldoHtml(r) {
     if (r.saldo == null || !(Number(r.saldo) > 0)) return '';
@@ -494,7 +494,7 @@
         (logo ? '<img src="' + h(logo) + '" alt="' + h(e.empresa) + '" style="max-width:100%;max-height:100%;object-fit:contain" onerror="this.parentNode.innerHTML=\'<i class=&quot;fas fa-truck-fast&quot; style=&quot;color:' + GOLD + ';font-size:15px&quot;></i>\'">' : ico) + '</div>' +
       '<div style="flex:1;min-width:0;line-height:1.25"><div style="font-size:13.5px;color:' + INK + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="color:#8a7a80">Enviado con</span> <b>' + h(e.empresa) + '</b></div>' +
       (e.guia ? '<div style="font-size:12px;color:#5b4950">Guía <b style="font-family:monospace;letter-spacing:.03em">' + h(e.guia) + '</b></div>' : '') + '</div>' +
-      (est ? '<span style="flex:none;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f3ece4;color:#5b4950;white-space:nowrap">' + h(est) + '</span>' : '') +
+      (est ? '<span style="flex:none;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#f3ece4;color:#5b4950;white-space:nowrap">' + h(est) + '</span>' : '') +
       '</div>';
   }
 
@@ -520,13 +520,13 @@
     box.innerHTML =
       '<div style="margin-top:16px;border-radius:22px;background:#fff;box-shadow:0 10px 30px rgba(58,22,36,.1);padding:22px 18px 20px;text-align:center">' +
         '<div style="width:72px;height:72px;margin:0 auto;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;background:' + (fin ? '#b3392f' : INK) + ';transform:rotate(-6deg)"><i class="fas ' + icono + '"></i></div>' +
-        '<div style="margin-top:14px;font-size:23px;font-weight:800;color:' + col + '">' + h(titulo) + '</div>' +
+        '<div style="margin-top:14px;font-size:23px;font-weight:600;color:' + col + '">' + h(titulo) + '</div>' +
         '<p style="margin:6px auto 0;max-width:300px;font-size:14.5px;line-height:1.45;color:#5b4950">' + h(msg) + '</p>' + saldoHtml(r) + tiles +
-        '<div style="margin-top:18px;padding-top:12px;border-top:1px dashed #e3d6cf;display:flex;justify-content:space-between;font-size:12px;color:#8a7a80"><span style="font:700 12px monospace;letter-spacing:.06em">' + h(vis(r.codigo)) + '</span><span>' + h(cuando) + '</span></div></div>' + enviaHtml(r, fin, INK, GOLD) +
-      '<details style="margin-top:12px;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(58,22,36,.06);padding:2px 16px"><summary style="cursor:pointer;padding:13px 0;font-weight:700;font-size:14px;color:' + INK + ';list-style:none;display:flex;justify-content:space-between"><span><i class="fas fa-bag-shopping" style="color:' + GOLD + ';margin-right:7px"></i>Productos</span><span>' + usd(r.total) + ' ▾</span></summary>' +
+        '<div style="margin-top:18px;padding-top:12px;border-top:1px dashed #e3d6cf;display:flex;justify-content:space-between;font-size:12px;color:#8a7a80"><span style="font:600 12px monospace;letter-spacing:.06em">' + h(vis(r.codigo)) + '</span><span>' + h(cuando) + '</span></div></div>' + enviaHtml(r, fin, INK, GOLD) +
+      '<details style="margin-top:12px;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(58,22,36,.06);padding:2px 16px"><summary style="cursor:pointer;padding:13px 0;font-weight:600;font-size:14px;color:' + INK + ';list-style:none;display:flex;justify-content:space-between"><span><i class="fas fa-bag-shopping" style="color:' + GOLD + ';margin-right:7px"></i>Productos</span><span>' + usd(r.total) + ' ▾</span></summary>' +
         '<div style="padding:0 0 12px;font-size:14px;color:#5b4950">' + items.map(function (x) { return '<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0"><span>' + h(x.cantidad) + ' × ' + h(x.nombre) + '</span><span>' + usd(x.precio * x.cantidad) + '</span></div>'; }).join('') +
         (Number(r.envio) ? '<div style="display:flex;justify-content:space-between;padding:4px 0;color:#8a7a80"><span>Envío</span><span>' + usd(r.envio) + '</span></div>' : '') + '</div></details>' +
-      '<a href="' + WA + '?text=' + encodeURIComponent('Hola DAYMAR, consulto mi pedido ' + vis(r.codigo)) + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;margin:16px auto 0;padding:8px 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;font-size:13.5px;text-decoration:none"><i class="fab fa-whatsapp" style="font-size:16px"></i>Atención al cliente</a>';
+      '<a href="' + WA + '?text=' + encodeURIComponent('Hola DAYMAR, consulto mi pedido ' + vis(r.codigo)) + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;margin:16px auto 0;padding:8px 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:600;font-size:13.5px;text-decoration:none"><i class="fab fa-whatsapp" style="font-size:16px"></i>Atención al cliente</a>';
   }
   function estilosConsulta() {
     if (document.getElementById('dmConsCss')) return;
@@ -536,15 +536,15 @@
       '@keyframes dmglow{0%,100%{box-shadow:0 6px 14px rgba(201,151,63,.45),0 0 0 0 rgba(201,151,63,.5)}50%{box-shadow:0 6px 14px rgba(201,151,63,.45),0 0 0 9px rgba(201,151,63,0)}}' +
       '#dmPedOv .dm-box{position:relative;background:#fff;border-radius:20px;padding:22px 18px 18px;text-align:center;box-shadow:0 12px 30px rgba(58,22,36,.1);transition:box-shadow .2s}' +
       '#dmPedOv .dm-box:before,#dmPedOv .dm-box:after{content:"";position:absolute;top:118px;width:22px;height:22px;border-radius:50%;background:#fbf6ee}#dmPedOv .dm-box:before{left:-11px}#dmPedOv .dm-box:after{right:-11px}' +
-      '#dmPedOv .dm-tk{font:800 11px/1 sans-serif;letter-spacing:.26em;color:#a9792a;text-transform:uppercase}' +
+      '#dmPedOv .dm-tk{font:600 11px/1 sans-serif;letter-spacing:.02em;color:#a9792a;text-transform:none}' +
       '#dmPedOv .dm-cut{border-top:2px dashed #eadfd8;margin:16px 4px 0}' +
       '#dmPedOv .dm-cin{width:100%;box-sizing:border-box;border:0;outline:0;background:transparent;text-align:center;color:#3a1624;font:800 32px/1.1 monospace;letter-spacing:.1em;text-transform:uppercase;padding:18px 0 4px;border-radius:0}#dmPedOv .dm-cin::placeholder{color:#d8cbd0}' +
       '#dmPedOv .dm-box.ok{box-shadow:0 12px 30px rgba(46,157,98,.22)}#dmPedOv .dm-box.mal{animation:dmshake .4s;box-shadow:0 12px 30px rgba(217,87,74,.25)}' +
-      '#dmPedOv .dm-buscar{width:100%;border:0;border-radius:14px;background:#3a1624;color:#fff;font:800 15px sans-serif;padding:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}#dmPedOv .dm-buscar:active{transform:scale(.98)}#dmPedOv .dm-buscar:disabled{opacity:.7}' +
+      '#dmPedOv .dm-buscar{width:100%;border:0;border-radius:14px;background:#3a1624;color:#fff;font:600 15px sans-serif;padding:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}#dmPedOv .dm-buscar:active{transform:scale(.98)}#dmPedOv .dm-buscar:disabled{opacity:.7}' +
       '#dmPedOv .dm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}' +
       '#dmPedOv .dm-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;border:2px dashed #e3d6cf;background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;color:#3a1624;position:relative}#dmPedOv .dm-row:active{transform:scale(.97)}' +
-      '#dmPedOv .dm-row b{font:800 15px monospace;letter-spacing:.04em}#dmPedOv .dm-row small{color:#8a7a80;font-size:12px}#dmPedOv .dm-row.ult{border:2px solid #c9973f;background:#fffaf0}' +
-      '#dmPedOv .dm-row em{position:absolute;top:-9px;right:10px;background:#c9973f;color:#fff;font:800 9.5px sans-serif;font-style:normal;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:999px}' +
+      '#dmPedOv .dm-row b{font:600 15px monospace;letter-spacing:.04em}#dmPedOv .dm-row small{color:#8a7a80;font-size:12px}#dmPedOv .dm-row.ult{border:2px solid #c9973f;background:#fffaf0}' +
+      '#dmPedOv .dm-row em{position:absolute;top:-9px;right:10px;background:#c9973f;color:#fff;font:600 9.5px sans-serif;font-style:normal;letter-spacing:.07em;text-transform:none;padding:3px 8px;border-radius:999px}' +
       '#dmPedOv .dm-res{animation:dmpop .35s}@media (prefers-reduced-motion:reduce){#dmPedOv *{animation:none!important}}';
     document.head.appendChild(st);
   }
@@ -565,11 +565,11 @@
         '<input id="dmPedIn" class="dm-cin" type="text" inputmode="numeric" pattern="[0-9]*" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="000000" maxlength="14" aria-label="Número de pedido">' +
         '<div id="dmPedMsg" style="min-height:20px;font-size:12.5px;color:#8a7a80;margin-top:2px"></div><div class="dm-cut"></div>' +
         '<div style="padding-top:16px"><button type="button" id="dmPedGo" class="dm-buscar">Ver mi pedido</button>' +
-        (puedePegar ? '<button type="button" id="dmPedPaste" style="border:0;background:none;color:#a9792a;font-weight:700;font-size:13px;cursor:pointer;padding:12px 0 0"><i class="far fa-paste"></i> Pegar número</button>' : '') + '</div></div></div>' +
-      (lista.length ? '<div id="dmConsMis" style="margin-top:28px"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px;font-weight:800;font-size:13px;color:#3a1624"><span>Tus pedidos</span><button type="button" id="dmPedClr" style="border:0;background:none;color:#8a7a80;font-size:12px;font-weight:600;cursor:pointer;padding:0">Borrar</button></div><div class="dm-grid">' +
+        (puedePegar ? '<button type="button" id="dmPedPaste" style="border:0;background:none;color:#a9792a;font-weight:600;font-size:13px;cursor:pointer;padding:12px 0 0"><i class="far fa-paste"></i> Pegar número</button>' : '') + '</div></div></div>' +
+      (lista.length ? '<div id="dmConsMis" style="margin-top:28px"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px;font-weight:600;font-size:13px;color:#3a1624"><span>Tus pedidos</span><button type="button" id="dmPedClr" style="border:0;background:none;color:#8a7a80;font-size:12px;font-weight:600;cursor:pointer;padding:0">Borrar</button></div><div class="dm-grid">' +
         lista.map(function (x, i) { var u = ult && i === 0; return '<button type="button" class="dm-row' + (u ? ' ult' : '') + '" data-c="' + h(vis(x.c)) + '">' + (u ? '<em>Última</em>' : '') + '<b>' + h(vis(x.c)) + '</b><small>' + hace(x.t) + '</small></button>'; }).join('') + '</div></div>' : '') +
       '<div id="dmPedRes" class="dm-res" aria-live="polite"></div>' +
-      '<a id="dmConsAyuda" href="' + WA + '?text=' + encodeURIComponent('Hola DAYMAR, no encuentro el número de mi pedido') + '" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:6px;width:fit-content;margin:28px auto 0;font-size:13px;font-weight:700;color:#1f9d55;text-decoration:none"><i class="fab fa-whatsapp" style="font-size:17px"></i>Ayuda por WhatsApp</a>', true);
+      '<a id="dmConsAyuda" href="' + WA + '?text=' + encodeURIComponent('Hola DAYMAR, no encuentro el número de mi pedido') + '" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:6px;width:fit-content;margin:28px auto 0;font-size:13px;font-weight:600;color:#1f9d55;text-decoration:none"><i class="fab fa-whatsapp" style="font-size:17px"></i>Ayuda por WhatsApp</a>', true);
     var sh = o.firstChild; sh.style.background = '#fbf6ee'; sh.style.color = '#3a1624';
     var inp = o.querySelector('#dmPedIn'), res = o.querySelector('#dmPedRes'), msg = o.querySelector('#dmPedMsg'), go = o.querySelector('#dmPedGo'), line = o.querySelector('#dmPedLine');
     function ocultar(v) { ['dmConsMis', 'dmConsAyuda', 'dmPedForm'].forEach(function (i) { var e = o.querySelector('#' + i); if (e) e.style.display = v ? 'none' : ''; }); }
@@ -588,7 +588,7 @@
       rpc('tienda_pedido_estado', { p_codigo: aDB(v) }).then(function (r) { return r.ok ? r.json() : null; }).then(function (r) {
         fin();
         if (!r) { res.innerHTML = ''; ocultar(false); mal('No encontramos ese número. Revísalo e intenta de nuevo.'); return; }
-        try { localStorage.setItem(ULTK, JSON.stringify({ c: aDB(v), t: Date.now() })); } catch (e) {} ocultar(true); pintarSeguimiento(res, r); res.insertAdjacentHTML('afterbegin', '<button type="button" id="dmPedOtro" style="display:inline-flex;align-items:center;gap:7px;border:0;background:#fff;color:#3a1624;font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:999px;box-shadow:0 3px 10px rgba(58,22,36,.1);cursor:pointer;margin-top:6px"><i class="fas fa-arrow-left"></i> Buscar otro pedido</button>'); res.querySelector('#dmPedOtro').onclick = function () { res.innerHTML = ''; ocultar(false); estado(); inp.focus(); }; res.classList.remove('dm-res'); void res.offsetWidth; res.classList.add('dm-res');
+        try { localStorage.setItem(ULTK, JSON.stringify({ c: aDB(v), t: Date.now() })); } catch (e) {} ocultar(true); pintarSeguimiento(res, r); res.insertAdjacentHTML('afterbegin', '<button type="button" id="dmPedOtro" style="display:inline-flex;align-items:center;gap:7px;border:0;background:#fff;color:#3a1624;font-weight:600;font-size:13.5px;padding:10px 16px;border-radius:999px;box-shadow:0 3px 10px rgba(58,22,36,.1);cursor:pointer;margin-top:6px"><i class="fas fa-arrow-left"></i> Buscar otro pedido</button>'); res.querySelector('#dmPedOtro').onclick = function () { res.innerHTML = ''; ocultar(false); estado(); inp.focus(); }; res.classList.remove('dm-res'); void res.offsetWidth; res.classList.add('dm-res');
       }).catch(function () { fin(); mal('No pudimos consultar ahora. Intenta en un momento.'); });
     }
     var clr = o.querySelector('#dmPedClr'); if (clr) clr.onclick = function () { try { localStorage.removeItem(MISK); localStorage.removeItem(ULTK); } catch (e) {} abrirConsulta(); };
@@ -610,7 +610,7 @@
     var tag = document.querySelector('.dm-footer-tagline');
     if (tag && !document.getElementById('dmConsFt')) {
       var b = document.createElement('button'); b.type = 'button'; b.id = 'dmConsFt'; b.textContent = 'Consultar mi pedido';
-      b.style.cssText = 'margin:10px 0 0;background:transparent;border:1.5px solid currentColor;color:inherit;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px;cursor:pointer';
+      b.style.cssText = 'margin:10px 0 0;background:transparent;border:1.5px solid currentColor;color:inherit;border-radius:999px;padding:9px 16px;font-weight:600;font-size:13.5px;cursor:pointer';
       b.onclick = function () { abrirConsulta(); }; tag.parentNode.insertBefore(b, tag.nextSibling);
     }
   }

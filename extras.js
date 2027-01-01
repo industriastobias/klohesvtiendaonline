@@ -7,7 +7,7 @@
     '.dm-inst{background:none;border:0;padding:0;margin:12px 0 0;font:inherit;font-size:12.5px;color:inherit;opacity:.9;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}' +
     '.dm-inst-ov{position:fixed;inset:0;z-index:99999;background:rgba(30,18,24,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}' +
     '.dm-inst-box{background:#fff;border-radius:22px;padding:22px 22px 18px;max-width:380px;width:100%;color:#3b2c33;font-size:14px;line-height:1.55}.dm-inst-box h3{margin:0 0 10px;font-family:var(--font-display,serif);font-weight:500;font-size:24px;color:var(--wine,#662D42)}' +
-    '.dm-inst-box ol{margin:0 0 14px;padding-left:20px}.dm-inst-box li{margin-bottom:6px}.dm-inst-box button{width:100%;border:0;border-radius:99px;padding:13px;background:var(--wine,#662D42);color:#fff;font-weight:700;letter-spacing:.1em;font-size:12px;text-transform:uppercase}';
+    '.dm-inst-box ol{margin:0 0 14px;padding-left:20px}.dm-inst-box li{margin-bottom:6px}.dm-inst-box button{width:100%;border:0;border-radius:99px;padding:13px;background:var(--wine,#662D42);color:#fff;font-weight:600;letter-spacing:.02em;font-size:12px;text-transform:none}';
   document.head.appendChild(css);
 
   /* ---------- Instalar como app ---------- */
